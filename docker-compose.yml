@@ -1,0 +1,21 @@
+services:
+  samba:
+    image: dperson/samba
+    container_name: samba
+    restart: unless-stopped
+    ports:
+      - "139:139"
+      - "445:445"
+    environment:
+      TZ: ${TZ:-Europe/Rome}
+      USERID: ${USERID:-1000}
+      GROUPID: ${GROUPID:-1000}
+    volumes:
+      # Host path → container path. Use absolute paths (Compose does not expand ~).
+      - ${SHARE_PATH:-/home/george/shares}:/mount
+    # -u "user;password"  -s "name;path;browse;readonly;guest;users"
+    command: >
+      -u "${SAMBA_USER};${SAMBA_PASSWORD}"
+      -s "${SHARE_NAME};/mount;yes;no;no;${SAMBA_USER}"
+    # Uncomment if you want the container on the host network instead of port mapping:
+    # network_mode: host
