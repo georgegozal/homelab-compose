@@ -1,3 +1,2 @@
 .env
-shares/*
-!shares/.gitkeep
+shares/
