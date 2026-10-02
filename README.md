@@ -7,6 +7,7 @@ Each app lives in its own folder. Copy `env.example` to `.env`, adjust values, t
 | App | Purpose | Docs |
 |-----|---------|------|
 | [pi-samba](./pi-samba/) | LAN SMB file share | [pi-samba/README.md](./pi-samba/README.md) |
+| [convertx](./convertx/) | Self-hosted file converter | [convertx/README.md](./convertx/README.md) |
 
 ## On the Pi
 

@@ -1,0 +1,18 @@
+# Matches upstream: https://hub.docker.com/r/c4illin/convertx
+services:
+  convertx:
+    image: ghcr.io/c4illin/convertx
+    container_name: convertx
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - JWT_SECRET=${JWT_SECRET:-}
+      # Set HTTP_ALLOWED=true in .env when using http:// (not localhost or HTTPS)
+      - HTTP_ALLOWED=${HTTP_ALLOWED:-false}
+    volumes:
+      - ./data:/app/data
