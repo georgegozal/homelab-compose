@@ -1,0 +1,28 @@
+# Pi-hole + Unbound — https://github.com/pi-hole/docker-pi-hole
+services:
+  unbound:
+    image: klutchell/unbound:latest
+    container_name: unbound
+    restart: unless-stopped
+    volumes:
+      - ./unbound/custom.conf.d:/etc/unbound/custom.conf.d:ro
+
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    restart: unless-stopped
+    depends_on:
+      - unbound
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "${WEB_PORT:-8080}:80/tcp"
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ:-Europe/Rome}
+      FTLCONF_webserver_api_password: ${FTLCONF_webserver_api_password:?Set FTLCONF_webserver_api_password in .env}
+      FTLCONF_dns_upstreams: unbound#5335
+      FTLCONF_dns_listeningMode: all
+    volumes:
+      - ./etc-pihole:/etc/pihole

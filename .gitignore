@@ -2,3 +2,5 @@
 **/.env
 pi-samba/shares/
 convertx/data/
+pi-hole/etc-pihole/*
+!pi-hole/etc-pihole/.gitkeep
