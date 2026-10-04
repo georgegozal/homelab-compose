@@ -58,7 +58,7 @@ hostname -I
 
 ## Connect from the laptop
 
-Prefer the **LAN IP** from `hostname -I` (e.g. `192.168.1.242`).  
+Prefer the **LAN IP** from `hostname -I` (e.g. `192.168.0.10`).  
 Ignore Docker/VPN-looking addresses like `10.0.0.1` / `10.0.1.1`.
 
 `smb://raspberrypi.local/shares` may fail in the file manager (e.g. Thunar
@@ -68,7 +68,7 @@ Using the IP usually works; reason is unclear (mDNS / SMB client quirks).
 **File manager:**
 
 ```text
-smb://192.168.1.242/shares
+smb://192.168.0.10/shares
 ```
 
 User: value of `SAMBA_USER` (default `george`)  
@@ -78,7 +78,7 @@ Password: value of `SAMBA_PASSWORD`
 
 ```bash
 sudo mkdir -p /mnt/pi
-sudo mount -t cifs //192.168.1.242/shares /mnt/pi \
+sudo mount -t cifs //192.168.0.10/shares /mnt/pi \
   -o username=george,uid=$(id -u),gid=$(id -g)
 ```
 
@@ -153,8 +153,8 @@ sudo ufw allow 139/tcp
 
 ```bash
 sudo apt install -y smbclient
-smbclient -L //192.168.1.242 -U george
-smbclient //192.168.1.242/shares -U george
+smbclient -L //192.168.0.10 -U george
+smbclient //192.168.0.10/shares -U george
 ```
 
 If `smbclient` works but Thunar still fails with “Invalid argument”, pin SMB dialects
@@ -169,6 +169,6 @@ client max protocol = SMB3
 EOF
 ```
 
-Then retry `smb://192.168.1.242/shares`.
+Then retry `smb://192.168.0.10/shares`.
 
-Windows tip: File Explorer → `\\192.168.1.242\shares`
+Windows tip: File Explorer → `\\192.168.0.10\shares`

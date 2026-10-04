@@ -22,7 +22,7 @@ cp env.example .env
 nano .env
 ```
 
-Set `HOST` to this machine’s LAN IP (`hostname -I`). Set `HOMEPAGE_ALLOWED_HOSTS` to every URL you will type in the browser, **including port** (e.g. `localhost:3010,192.168.1.242:3010`).
+Set `HOST` to this machine’s LAN IP (`hostname -I`). Set `HOMEPAGE_ALLOWED_HOSTS` to every URL you will type in the browser, **including port** (e.g. `localhost:3010,192.168.0.10:3010`).
 
 Default host port is **3010** so it does not clash with ConvertX on **3000** on the same host.
 
