@@ -1,0 +1,28 @@
+# https://docs.linuxserver.io/images/docker-wireguard/
+# Image: https://hub.docker.com/r/linuxserver/wireguard
+services:
+  wireguard:
+    image: lscr.io/linuxserver/wireguard:latest
+    container_name: wireguard
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    ports:
+      - "${SERVERPORT:-51820}:51820/udp"
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-Europe/Rome}
+      SERVERURL: ${SERVERURL:-auto}
+      SERVERPORT: ${SERVERPORT:-51820}
+      PEERS: ${PEERS:?Set PEERS in .env (count or comma-separated names, e.g. laptop,phone)}
+      PEERDNS: ${PEERDNS:-auto}
+      INTERNAL_SUBNET: ${INTERNAL_SUBNET:-10.13.13.0}
+      ALLOWEDIPS: ${ALLOWEDIPS:-0.0.0.0/0}
+      LOG_CONFS: ${LOG_CONFS:-true}
+    volumes:
+      - ./config:/config
+      - /lib/modules:/lib/modules:ro
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1

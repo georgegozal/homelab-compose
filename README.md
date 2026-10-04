@@ -22,6 +22,12 @@ Each app lives in its own folder. Copy `env.example` to `.env`, adjust values, t
 | [grafana](./grafana/) | Metrics (Grafana + Prometheus) | [grafana/README.md](./grafana/README.md) |
 | [caddy](./caddy/) | Reverse proxy (sites-available / sites-enabled) | [caddy/README.md](./caddy/README.md) |
 
+## Networking
+
+| App | Purpose | Docs |
+|-----|---------|------|
+| [wireguard](./wireguard/) | WireGuard VPN (Pi-friendly) | [wireguard/README.md](./wireguard/README.md) |
+
 ## Deploy
 
 ```bash
