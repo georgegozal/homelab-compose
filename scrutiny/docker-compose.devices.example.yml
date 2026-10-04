@@ -1,0 +1,12 @@
+# Copy to docker-compose.devices.yml and edit (gitignored):
+#   cp docker-compose.devices.example.yml docker-compose.devices.yml
+#
+# List every disk from: sudo smartctl --scan
+# RAID/virtual disks: see https://github.com/AnalogJ/scrutiny/blob/master/README.md#raidvirtual-drives
+
+services:
+  scrutiny:
+    devices:
+      - /dev/sda
+      # - /dev/nvme0n1
+      # - /dev/sdb

@@ -7,5 +7,6 @@ convertx/data/
 vaultwarden/data/
 scrutiny/config/
 scrutiny/influxdb/
+scrutiny/docker-compose.devices.yml
 pi-hole/etc-pihole/*
 !pi-hole/etc-pihole/.gitkeep

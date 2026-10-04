@@ -10,15 +10,19 @@ Also on Docker Hub as [`analogj/scrutiny`](https://hub.docker.com/r/analogj/scru
 
 | Path | Purpose |
 |------|---------|
-| `docker-compose.yml` | Omnibus layout from [example.omnibus.docker-compose.yml](https://github.com/AnalogJ/scrutiny/blob/master/docker/example.omnibus.docker-compose.yml) |
-| `env.example` | Image tag, host ports, collector cron |
+| `docker-compose.yml` | Omnibus stack; **`include`s `docker-compose.devices.yml`** |
+| `docker-compose.devices.example.yml` | Template — copy to `docker-compose.devices.yml` and list your disks |
+| `docker-compose.devices.yml` | Your device paths (gitignored; create from example) |
+| `env.example` | Copy to `.env` — image tag, ports, cron |
 | `config/` | Optional `scrutiny.yaml` / `collector.yaml` (gitignored) |
 | `influxdb/` | SMART history database (gitignored) |
+
+Same idea as **`env.example` → `.env`**, but for disks: **`docker-compose.devices.example.yml` → `docker-compose.devices.yml`**.
 
 ## Before you start
 
 1. On the host: `sudo smartctl --scan` — note device paths (`/dev/sda`, `/dev/nvme0n1`, …).
-2. Edit **`docker-compose.yml`** → `devices:` list **every** disk you want monitored (RAID/virtual disks must be passed through per upstream docs).
+2. Copy and edit the devices compose file (see Setup).
 3. Install **`smartmontools`** on the host if missing (`smartctl` must work on the host first).
 4. Some **USB enclosures** do not pass SMART — Scrutiny cannot fix that.
 
@@ -27,7 +31,9 @@ Also on Docker Hub as [`analogj/scrutiny`](https://hub.docker.com/r/analogj/scru
 ```bash
 cd ~/docker-apps/scrutiny
 cp env.example .env
-# edit docker-compose.yml devices: and .env ports if needed
+cp docker-compose.devices.example.yml docker-compose.devices.yml
+nano docker-compose.devices.yml   # your /dev/... paths
+nano .env                         # ports, image tag if needed
 docker compose up -d
 docker compose logs -f scrutiny
 ```
