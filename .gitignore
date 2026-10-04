@@ -4,5 +4,6 @@ samba/shares/
 uptime-kuma/data/
 wireguard/config/
 convertx/data/
+vaultwarden/data/
 pi-hole/etc-pihole/*
 !pi-hole/etc-pihole/.gitkeep

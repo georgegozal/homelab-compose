@@ -1,0 +1,17 @@
+# https://github.com/dani-garcia/vaultwarden/wiki/Using-Docker-Compose
+# Image: https://hub.docker.com/r/vaultwarden/server
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN in .env}
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-true}
+      DOMAIN: ${DOMAIN:-}
+    volumes:
+      - ./data:/data
+    ports:
+      - "${VAULTWARDEN_PORT:-11001}:80"
