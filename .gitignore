@@ -5,5 +5,7 @@ uptime-kuma/data/
 wireguard/config/
 convertx/data/
 vaultwarden/data/
+scrutiny/config/
+scrutiny/influxdb/
 pi-hole/etc-pihole/*
 !pi-hole/etc-pihole/.gitkeep

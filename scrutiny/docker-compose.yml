@@ -1,0 +1,23 @@
+# Omnibus: https://github.com/AnalogJ/scrutiny/blob/master/docker/example.omnibus.docker-compose.yml
+# README: https://github.com/AnalogJ/scrutiny/blob/master/README.md
+services:
+  scrutiny:
+    image: ${SCRUTINY_IMAGE:-ghcr.io/analogj/scrutiny:v0.9.5-omnibus}
+    container_name: scrutiny
+    restart: unless-stopped
+    cap_add:
+      - SYS_RAWIO
+      # Required for NVMe SMART; safe to keep on most hosts (see upstream README)
+      - SYS_ADMIN
+    ports:
+      - "${SCRUTINY_WEB_PORT:-8088}:8080"
+      - "${SCRUTINY_INFLUX_PORT:-8086}:8086"
+    environment:
+      COLLECTOR_CRON_SCHEDULE: ${COLLECTOR_CRON_SCHEDULE:-0 0 * * *}
+    volumes:
+      - /run/udev:/run/udev:ro
+      - ./config:/opt/scrutiny/config
+      - ./influxdb:/opt/scrutiny/influxdb
+    # Edit: add every block device from `sudo smartctl --scan` on this host
+    devices:
+      - /dev/sda
