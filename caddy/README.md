@@ -14,8 +14,8 @@ Follows the **official Docker Compose example**: mount **`conf/`** at **`/etc/ca
 |-----------|----------------|
 | `./conf/` | `/etc/caddy/` |
 | `./conf/Caddyfile` | `/etc/caddy/Caddyfile` |
-| `./conf/sites-available/` | `/etc/caddy/sites-available/` |
-| `./conf/sites-enabled/` | `/etc/caddy/sites-enabled/` |
+| `./conf/sites-available/` | `/etc/caddy/sites-available/` (only `example-*` tracked; your `*.caddy` are gitignored) |
+| `./conf/sites-enabled/` | `/etc/caddy/sites-enabled/` (gitignored — symlinks and enabled sites stay local) |
 | `./site/` | `/srv` (static files, optional) |
 
 Main `conf/Caddyfile`: default **`:80`** static site from **`/srv`** (`./site` on the host), plus **`import sites-enabled/*`** for extra vhosts.
@@ -35,7 +35,9 @@ Quick check: put `index.html` in `./site/`, then `curl -s http://127.0.0.1/`.
 
 ## Enable a site (nginx-style)
 
-1. Add or edit a snippet in `conf/sites-available/`.
+Live vhosts are **gitignored** (`vaultwarden.caddy`, symlinks under `sites-enabled/`, etc.) — only **`example-*`** templates stay in the repo (like `.env` vs `env.example`).
+
+1. Copy a template: `cp conf/sites-available/example-homepage.caddy conf/sites-available/vaultwarden.caddy` — edit hostnames and upstreams.
 2. Symlink into `conf/sites-enabled/`:
 
 ```bash

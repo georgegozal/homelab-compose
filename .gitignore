@@ -10,3 +10,11 @@ scrutiny/influxdb/
 scrutiny/docker-compose.devices.yml
 pi-hole/etc-pihole/*
 !pi-hole/etc-pihole/.gitkeep
+
+# Caddy — live vhosts (copy from example-* templates; do not commit)
+caddy/conf/sites-enabled/*
+!caddy/conf/sites-enabled/.gitkeep
+caddy/conf/sites-available/*
+!caddy/conf/sites-available/example-*
+caddy/site/*
+!caddy/site/.gitkeep
