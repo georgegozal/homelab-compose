@@ -66,7 +66,9 @@ Point a public DNS **A/AAAA** record at this host, add a site block with your do
 
 ## Upstreams to other compose stacks
 
-Default bridge networks are per-project. Use host LAN IP + published port, a shared external network, or `extra_hosts` / host gateway as appropriate for your OS.
+Default bridge networks are per-project. Use host LAN IP + published port, a shared external network, or a shared external Docker network.
+
+Compose sets **`host.docker.internal:host-gateway`** so site blocks can use `reverse_proxy host.docker.internal:<published-port>` on Linux (e.g. Vaultwarden on **11001**). Recreate Caddy after changing `extra_hosts`: `docker compose up -d --force-recreate`.
 
 ## Day-to-day
 

@@ -7,6 +7,9 @@ services:
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
+    # Linux: resolve host.docker.internal to the host (Vaultwarden etc. on published ports).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "80:80"
       - "443:443"
