@@ -1,6 +1,7 @@
 .env
 **/.env
-pi-samba/shares/
+samba/shares/
+uptime-kuma/data/
 convertx/data/
 pi-hole/etc-pihole/*
 !pi-hole/etc-pihole/.gitkeep

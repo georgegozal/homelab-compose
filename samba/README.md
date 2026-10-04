@@ -1,6 +1,6 @@
-# Pi Samba (Docker Compose)
+# Samba (Docker Compose)
 
-LAN file share for moving files between this laptop and a Raspberry Pi.
+LAN SMB file share — runs on any Docker host (Pi, client server, NAS box).
 
 ## Files
 
@@ -9,19 +9,19 @@ LAN file share for moving files between this laptop and a Raspberry Pi.
 | `docker-compose.yml` | Samba container + mounts |
 | `env.example` | Copy to `.env` and fill in secrets |
 
-## One-time setup on the Pi
+## One-time setup
 
-1. Copy this repo to the Pi (USB, `scp`, git clone, etc.):
+1. Copy this repo to the host (git clone, `scp`, etc.):
 
 ```bash
 git clone git@github.com:georgegozal/docker-apps.git
 # or: scp -r docker-apps george@raspberrypi:~/
 ```
 
-2. On the Pi:
+2. On the server:
 
 ```bash
-cd ~/docker-apps/pi-samba
+cd ~/docker-apps/samba
 cp env.example .env
 nano .env   # set SAMBA_PASSWORD (and paths if needed)
 ```
@@ -120,7 +120,7 @@ docker compose up -d
 ## Day-to-day commands
 
 ```bash
-cd ~/docker-apps/pi-samba
+cd ~/docker-apps/samba
 docker compose up -d          # start
 docker compose down           # stop & remove container
 docker compose restart        # restart

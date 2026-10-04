@@ -1,0 +1,31 @@
+---
+# Links use {{HOMEPAGE_VAR_HOST}} from .env (HOMEPAGE_VAR_HOST in compose).
+# Add widgets later: https://gethomepage.dev/widgets/
+
+- Apps:
+    - Pi-hole:
+        icon: pi-hole.png
+        href: http://{{HOMEPAGE_VAR_HOST}}:8080
+        description: DNS ad blocking
+    - ConvertX:
+        icon: mdi-file-swap
+        href: http://{{HOMEPAGE_VAR_HOST}}:3000
+        description: File converter
+    - Samba:
+        icon: mdi-folder-network
+        href: smb://{{HOMEPAGE_VAR_HOST}}/shares
+        description: LAN file share (opens in file manager)
+
+- Management:
+    - Uptime Kuma:
+        icon: mdi-heart-pulse
+        href: http://{{HOMEPAGE_VAR_HOST}}:3001
+        description: Service monitoring
+    - Portainer:
+        icon: portainer.png
+        href: https://{{HOMEPAGE_VAR_HOST}}:9443
+        description: Docker management
+    - Grafana:
+        icon: grafana.png
+        href: http://{{HOMEPAGE_VAR_HOST}}:3030
+        description: Metrics dashboards

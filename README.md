@@ -1,16 +1,27 @@
 # docker-apps
 
-Self-hosted Docker Compose stacks for homelab / Raspberry Pi.
+Self-hosted Docker Compose stacks for homelab, Raspberry Pi, and client servers.
 
 Each app lives in its own folder. Copy `env.example` to `.env`, adjust values, then run `docker compose up -d` from that folder.
 
+## Apps
+
 | App | Purpose | Docs |
 |-----|---------|------|
-| [pi-samba](./pi-samba/) | LAN SMB file share | [pi-samba/README.md](./pi-samba/README.md) |
+| [samba](./samba/) | LAN SMB file share | [samba/README.md](./samba/README.md) |
 | [convertx](./convertx/) | Self-hosted file converter | [convertx/README.md](./convertx/README.md) |
 | [pi-hole](./pi-hole/) | DNS ad blocking + Unbound | [pi-hole/README.md](./pi-hole/README.md) |
 
-## On the Pi
+## Management / ops
+
+| App | Purpose | Docs |
+|-----|---------|------|
+| [homepage](./homepage/) | Dashboard & links to services | [homepage/README.md](./homepage/README.md) |
+| [uptime-kuma](./uptime-kuma/) | Uptime monitoring & alerts | [uptime-kuma/README.md](./uptime-kuma/README.md) |
+| [portainer](./portainer/) | Docker management UI | [portainer/README.md](./portainer/README.md) |
+| [grafana](./grafana/) | Metrics (Grafana + Prometheus) | [grafana/README.md](./grafana/README.md) |
+
+## Deploy
 
 ```bash
 git clone git@github.com:georgegozal/docker-apps.git
