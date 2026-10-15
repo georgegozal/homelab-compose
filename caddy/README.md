@@ -19,7 +19,7 @@ Follows the **official Docker Compose example**: mount **`conf/`** at **`/etc/ca
 | `./conf/sites-enabled/` | `/etc/caddy/sites-enabled/` (gitignored — symlinks and enabled sites stay local) |
 | `./site/` | `/srv` (static files, optional) |
 
-`Caddyfile.example` includes **`:80`** path routes (e.g. `/it-tools/`) plus static **`/srv`**, and **`import sites-enabled/*`** for extra hostnames (e.g. `homepage.lan`).
+`Caddyfile.example` is the default **`:80`** static site from **`/srv`**, plus **`import sites-enabled/*`** for extra hostnames (e.g. `homepage.lan`). Add path proxies in your local `Caddyfile` as needed.
 
 TLS certificates and ACME state live in volume **`caddy_data`** (`/data`) — do not treat as a cache. Config cache may use **`caddy_config`** (`/config`).
 
@@ -33,7 +33,7 @@ docker compose up -d
 docker compose logs -f caddy
 ```
 
-Edit `conf/Caddyfile` for your LAN (remove `/it-tools` blocks if unused, change upstream ports). Quick check: put `index.html` in `./site/`, then `curl -s http://127.0.0.1/`.
+Edit `conf/Caddyfile` for your LAN. Quick check: put `index.html` in `./site/`, then `curl -s http://127.0.0.1/`.
 
 ## Enable a site (nginx-style)
 

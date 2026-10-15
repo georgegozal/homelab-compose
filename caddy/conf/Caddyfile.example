@@ -1,19 +1,27 @@
 # Copy to Caddyfile (gitignored):  cp Caddyfile.example Caddyfile
 #
+# The Caddyfile is an easy way to configure your Caddy web server.
+#
 # Unless the file starts with a global options block, the first
 # uncommented line is always the address of your site.
+#
+# To use your own domain name (with automatic HTTPS), first make
+# sure your domain's A/AAAA DNS records are properly pointed to
+# this machine's public IP, then replace ":80" below with your
+# domain name.
 
 :80 {
-	# IT-Tools at /it-tools/ — requires ../it-tools subpath image (docker compose up --build)
-	redir /it-tools /it-tools/ permanent
-	handle /it-tools* {
-		reverse_proxy host.docker.internal:8089
-	}
+	# Set this path to your site's directory. (./site on the host → /srv in the container)
+	root * /srv
 
-	handle {
-		root * /srv
-		file_server
-	}
+	# Enable the static file server.
+	file_server
+
+	# Another common task is to set up a reverse proxy:
+	# reverse_proxy localhost:8080
+
+	# Or serve a PHP site through php-fpm:
+	# php_fastcgi localhost:9000
 }
 
 import sites-enabled/*

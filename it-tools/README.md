@@ -27,18 +27,18 @@ No volumes or first-run wizard — the UI is ready after the container starts.
 
 Default host port **8089** avoids clashing with **Pi-hole** on **8080** and **Scrutiny** on **8088** in this monorepo. Change `IT_TOOLS_PORT` in `.env` if needed; update the `reverse_proxy` port in `conf/Caddyfile` to match.
 
-## Caddy (path `/it-tools/`)
+## Caddy (optional path `/it-tools/`)
 
-Copy [Caddyfile.example](../caddy/conf/Caddyfile.example) to `conf/Caddyfile` if needed — it includes `/it-tools/` → port **8089**. Then:
+Add to your local `conf/Caddyfile` inside the `:80` block (before `file_server`, or wrap static files in a trailing `handle { ... }`):
 
-```bash
-cd ~/docker-apps/caddy
-docker compose up -d --force-recreate   # host.docker.internal on Linux
-docker compose exec -w /etc/caddy caddy caddy validate
-docker compose exec -w /etc/caddy caddy caddy reload
+```caddyfile
+redir /it-tools /it-tools/ permanent
+handle /it-tools* {
+	reverse_proxy host.docker.internal:8089
+}
 ```
 
-Open **`http://<same-ip-you-use-for-caddy>/it-tools/`**. Remove the `handle /it-tools*` block from your local `Caddyfile` to disable.
+Then validate and reload Caddy. Open **`http://<caddy-host>/it-tools/`**. Without this block, use the direct URL on port **8089** only.
 
 ## Day-to-day
 
