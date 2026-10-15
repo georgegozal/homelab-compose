@@ -1,0 +1,19 @@
+# Copy to Caddyfile (gitignored):  cp Caddyfile.example Caddyfile
+#
+# Unless the file starts with a global options block, the first
+# uncommented line is always the address of your site.
+
+:80 {
+	# IT-Tools at /it-tools/ — requires ../it-tools subpath image (docker compose up --build)
+	redir /it-tools /it-tools/ permanent
+	handle /it-tools* {
+		reverse_proxy host.docker.internal:8089
+	}
+
+	handle {
+		root * /srv
+		file_server
+	}
+}
+
+import sites-enabled/*

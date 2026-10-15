@@ -13,7 +13,7 @@
         description: File converter
     - IT-Tools:
         icon: mdi-toolbox-outline
-        href: http://{{HOMEPAGE_VAR_HOST}}:8089
+        href: http://{{HOMEPAGE_VAR_HOST}}/it-tools/
         description: Developer & IT utilities
     - Samba:
         icon: mdi-folder-network

@@ -1,7 +1,13 @@
 # https://github.com/corentinth/it-tools#self-host
+# Built for Caddy path /it-tools/ (BASE_URL=/it-tools/). Direct :8089 still works at /it-tools/ on the container.
 services:
   it-tools:
-    image: ghcr.io/corentinth/it-tools:latest
+    build:
+      context: .
+      args:
+        BASE_URL: /it-tools/
+        IT_TOOLS_GIT_REF: ${IT_TOOLS_GIT_REF:-main}
+    image: it-tools-subpath:local
     container_name: it-tools
     restart: unless-stopped
     ports:
