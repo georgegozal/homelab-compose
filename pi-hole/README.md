@@ -68,9 +68,26 @@ Router **DHCP DNS** should still point at the Pi’s **LAN IP** (unchanged for c
 |----------|-------------|
 | `TZ` | Timezone for log rotation (e.g. `Europe/Rome`) |
 | `FTLCONF_webserver_api_password` | Web admin password |
+| `FTLCONF_webserver_paths_prefix` | Optional URL prefix for the admin UI behind a reverse proxy (e.g. **`/pihole`** → `http://<host>/pihole/admin`). Omit in `.env` if you only use **`http://<pi-ip>:8080/admin`**. |
 | `WEB_PORT` | Host port for admin (default **8080** → container 80) |
 
 `FTLCONF_dns_upstreams` and `FTLCONF_dns_listeningMode` are set in compose (`unbound#5335`, `all`) so Pi-hole accepts LAN DNS on Docker bridge.
+
+### Admin UI behind Caddy (`/pihole/admin`)
+
+Set **`FTLCONF_webserver_paths_prefix=/pihole`** in `.env` (see `env.example`), recreate Pi-hole, then proxy with **path strip** — Pi-hole still serves `/admin` and `/api` inside the container; the proxy removes the `/pihole` prefix before forwarding to **`host.docker.internal:${WEB_PORT}`** (default **8080**).
+
+Example Caddy snippet (under `caddy/conf/path-enabled/`):
+
+```caddy
+redir /pihole /pihole/admin permanent
+handle /pihole* {
+	uri strip_prefix /pihole
+	reverse_proxy host.docker.internal:8080
+}
+```
+
+Use the admin at **`http://<caddy-host>/pihole/admin`**, not `http://<pi-ip>:8080/admin`, while the prefix is set.
 
 Optional Pi-hole vars (`FTLCONF_*`) can be added to `.env` / compose per [Pi-hole Docker configuration](https://docs.pi-hole.net/docker/configuration/).
 
