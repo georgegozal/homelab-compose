@@ -79,17 +79,15 @@ Set **`FTLCONF_webserver_paths_prefix=/pihole`** in `.env` (see `env.example`), 
 
 Pi-hole v6 returns **403** on **`/pihole/admin`** (no trailing slash). Redirects must target **`/pihole/admin/`**.
 
-Example Caddy snippet (under `caddy/conf/path-enabled/`):
+Enable the template in [Caddy](../caddy/):
 
-```caddy
-redir /pihole /pihole/admin/ permanent
-redir /pihole/ /pihole/admin/ permanent
-redir /pihole/admin /pihole/admin/ permanent
-handle /pihole* {
-	uri strip_prefix /pihole
-	reverse_proxy host.docker.internal:8080
-}
+```bash
+cd ~/docker-apps/caddy/conf
+ln -sf ../path-available/example-pihole.caddy path-enabled/pihole.caddy
+cd ~/docker-apps/caddy && docker compose exec -w /etc/caddy caddy caddy reload
 ```
+
+See `caddy/conf/path-available/example-pihole.caddy` for the `@piholeRoot` redirect + `strip_prefix` block.
 
 Use the admin at **`http://<caddy-host>/pihole/admin/`**, not `http://<pi-ip>:8080/admin`, while the prefix is set.
 

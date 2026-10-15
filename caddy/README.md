@@ -42,13 +42,14 @@ Edit `conf/Caddyfile` for your LAN. Quick check: put `index.html` in `./site/`, 
 Live vhosts are **gitignored** (`vaultwarden.caddy`, symlinks under `sites-enabled/`, etc.) — only **`example-*`** templates stay in the repo (like `.env` vs `env.example`).
 
 1. **Hostname** vhost: copy `conf/sites-available/example-homepage.caddy` → edit → symlink into `conf/sites-enabled/`.
-2. **Path** on **`:80`** (e.g. [Scrutiny](../scrutiny/) at `/scrutiny/web/`): symlink `conf/path-available/example-scrutiny.caddy` into `conf/path-enabled/`.
+2. **Path** on **`:80`** (e.g. [Scrutiny](../scrutiny/) at `/scrutiny/web/`, [Pi-hole](../pi-hole/) at `/pihole/admin/`): symlink the matching `conf/path-available/example-*.caddy` into `conf/path-enabled/`.
 3. Symlink host vhosts into `conf/sites-enabled/`:
 
 ```bash
 cd ~/docker-apps/caddy/conf
 ln -sf ../sites-available/example-homepage.caddy sites-enabled/example-homepage.caddy
 ln -sf ../path-available/example-scrutiny.caddy path-enabled/scrutiny.caddy
+ln -sf ../path-available/example-pihole.caddy path-enabled/pihole.caddy
 ```
 
 For `*.lan` hostnames, point DNS at the Caddy host (Pi-hole **Local DNS** or `/etc/hosts`).
