@@ -17,6 +17,9 @@ services:
       - "${SCRUTINY_INFLUX_PORT:-8086}:8086"
     environment:
       COLLECTOR_CRON_SCHEDULE: ${COLLECTOR_CRON_SCHEDULE:-0 0 * * *}
+      # Required together when using a path prefix on Caddy (see docs/TROUBLESHOOTING_REVERSE_PROXY.md)
+      SCRUTINY_WEB_LISTEN_BASEPATH: ${SCRUTINY_WEB_LISTEN_BASEPATH:-}
+      COLLECTOR_API_ENDPOINT: ${COLLECTOR_API_ENDPOINT:-}
     volumes:
       - /run/udev:/run/udev:ro
       - ./config:/opt/scrutiny/config

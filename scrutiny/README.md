@@ -56,6 +56,12 @@ curl -X POST http://localhost:8088/api/health/notify
 
 Default **8088** for the dashboard avoids clashing with **Pi-hole** on **8080**. Influx admin is exposed on **8086** as in upstream examples — bind to LAN only or firewall if you do not need it.
 
+## Caddy path `/scrutiny/`
+
+Path-based proxies need **both** env vars in `.env` (see `env.example`) — otherwise Scrutiny redirects the browser to `/web` instead of `/scrutiny/web`. Upstream: [TROUBLESHOOTING_REVERSE_PROXY.md](https://github.com/AnalogJ/scrutiny/blob/master/docs/TROUBLESHOOTING_REVERSE_PROXY.md).
+
+After changing them: `docker compose up -d --force-recreate`. Enable [Caddy](../caddy/) path snippet: `ln -sf ../path-available/example-scrutiny.caddy path-enabled/scrutiny.caddy` then reload. Open **`http://<caddy-host>/scrutiny/web/`**.
+
 ## Config & alerts
 
 Optional YAML in `./config/` — see [example.scrutiny.yaml](https://github.com/AnalogJ/scrutiny/blob/master/example.scrutiny.yaml) and [example.collector.yaml](https://github.com/AnalogJ/scrutiny/blob/master/example.collector.yaml). Notifications: Discord, ntfy, Telegram, webhooks, etc. ([README § Notifications](https://github.com/AnalogJ/scrutiny/blob/master/README.md#notifications)).

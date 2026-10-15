@@ -17,5 +17,9 @@ caddy/conf/sites-enabled/*
 !caddy/conf/sites-enabled/.gitkeep
 caddy/conf/sites-available/*
 !caddy/conf/sites-available/example-*
+caddy/conf/path-enabled/*
+!caddy/conf/path-enabled/.gitkeep
+caddy/conf/path-available/*
+!caddy/conf/path-available/example-*
 caddy/site/*
 !caddy/site/.gitkeep

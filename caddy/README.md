@@ -17,9 +17,11 @@ Follows the **official Docker Compose example**: mount **`conf/`** at **`/etc/ca
 | `./conf/Caddyfile.example` | Template for `Caddyfile` |
 | `./conf/sites-available/` | `/etc/caddy/sites-available/` (only `example-*` tracked; your `*.caddy` are gitignored) |
 | `./conf/sites-enabled/` | `/etc/caddy/sites-enabled/` (gitignored — symlinks and enabled sites stay local) |
+| `./conf/path-available/` | Path route snippets for **`:80`** (only `example-*` tracked) |
+| `./conf/path-enabled/` | Enabled path snippets (gitignored; symlink from `path-available/`) |
 | `./site/` | `/srv` (static files, optional) |
 
-`Caddyfile.example` is the default **`:80`** static site from **`/srv`**, plus **`import sites-enabled/*`** for extra hostnames (e.g. `homepage.lan`). Add path proxies in your local `Caddyfile` as needed.
+`Caddyfile.example`: **`:80`** runs **`import path-enabled/*`**, then static **`/srv`**, plus **`import sites-enabled/*`** for extra hostnames (e.g. `homepage.lan`).
 
 TLS certificates and ACME state live in volume **`caddy_data`** (`/data`) — do not treat as a cache. Config cache may use **`caddy_config`** (`/config`).
 
@@ -39,17 +41,19 @@ Edit `conf/Caddyfile` for your LAN. Quick check: put `index.html` in `./site/`, 
 
 Live vhosts are **gitignored** (`vaultwarden.caddy`, symlinks under `sites-enabled/`, etc.) — only **`example-*`** templates stay in the repo (like `.env` vs `env.example`).
 
-1. Copy a template: `cp conf/sites-available/example-homepage.caddy conf/sites-available/homepage.caddy` — edit hostnames and upstreams.
-2. Symlink into `conf/sites-enabled/`:
+1. **Hostname** vhost: copy `conf/sites-available/example-homepage.caddy` → edit → symlink into `conf/sites-enabled/`.
+2. **Path** on **`:80`** (e.g. [Scrutiny](../scrutiny/) at `/scrutiny/web/`): symlink `conf/path-available/example-scrutiny.caddy` into `conf/path-enabled/`.
+3. Symlink host vhosts into `conf/sites-enabled/`:
 
 ```bash
 cd ~/docker-apps/caddy/conf
 ln -sf ../sites-available/example-homepage.caddy sites-enabled/example-homepage.caddy
+ln -sf ../path-available/example-scrutiny.caddy path-enabled/scrutiny.caddy
 ```
 
 For `*.lan` hostnames, point DNS at the Caddy host (Pi-hole **Local DNS** or `/etc/hosts`).
 
-3. Validate and **graceful reload** (official method):
+4. Validate and **graceful reload** (official method):
 
 ```bash
 cd ~/docker-apps/caddy
@@ -57,7 +61,7 @@ docker compose exec -w /etc/caddy caddy caddy validate
 docker compose exec -w /etc/caddy caddy caddy reload
 ```
 
-4. Disable: remove the symlink under `conf/sites-enabled/` and run `caddy reload` again.
+5. Disable: remove the symlink under `conf/sites-enabled/` or `conf/path-enabled/` and run `caddy reload` again.
 
 ## Ports & capabilities
 
