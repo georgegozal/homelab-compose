@@ -1,3 +1,5 @@
+# Copy to Caddyfile (gitignored):  cp Caddyfile.example Caddyfile
+#
 # The Caddyfile is an easy way to configure your Caddy web server.
 #
 # Unless the file starts with a global options block, the first
