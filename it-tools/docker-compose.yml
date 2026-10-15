@@ -1,0 +1,8 @@
+# https://github.com/corentinth/it-tools#self-host
+services:
+  it-tools:
+    image: ghcr.io/corentinth/it-tools:latest
+    container_name: it-tools
+    restart: unless-stopped
+    ports:
+      - "${IT_TOOLS_PORT:-8089}:80"

@@ -10,6 +10,7 @@ Each app lives in its own folder. Copy `env.example` to `.env`, adjust values, t
 |-----|---------|------|
 | [samba](./samba/) | LAN SMB file share | [samba/README.md](./samba/README.md) |
 | [convertx](./convertx/) | Self-hosted file converter | [convertx/README.md](./convertx/README.md) |
+| [it-tools](./it-tools/) | Developer / IT utilities (hash, JSON, cron, etc.) | [it-tools/README.md](./it-tools/README.md) |
 | [pi-hole](./pi-hole/) | DNS ad blocking + Unbound | [pi-hole/README.md](./pi-hole/README.md) |
 | [vaultwarden](./vaultwarden/) | Password manager (Bitwarden-compatible) | [vaultwarden/README.md](./vaultwarden/README.md) |
 

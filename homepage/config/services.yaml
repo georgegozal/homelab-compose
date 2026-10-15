@@ -11,6 +11,10 @@
         icon: mdi-file-swap
         href: http://{{HOMEPAGE_VAR_HOST}}:3000
         description: File converter
+    - IT-Tools:
+        icon: mdi-toolbox-outline
+        href: http://{{HOMEPAGE_VAR_HOST}}:8089
+        description: Developer & IT utilities
     - Samba:
         icon: mdi-folder-network
         href: smb://{{HOMEPAGE_VAR_HOST}}/shares

@@ -20,6 +20,7 @@ Add HTTP(S) checks for stacks on this host or remote clients, for example:
 
 - `http://<HOST>:8080/admin` (Pi-hole)
 - `http://<HOST>:3000` (ConvertX)
+- `http://<HOST>:8089` (IT-Tools)
 - `http://<HOST>:3010` (Homepage)
 - `https://<HOST>:9443` (Portainer)
 
