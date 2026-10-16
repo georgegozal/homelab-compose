@@ -1,5 +1,5 @@
 # Copy to docker-compose.devices.yml and edit (gitignored):
-#   cp docker-compose.devices.example.yml docker-compose.devices.yml
+#   cp docker-compose.devices.yml.example docker-compose.devices.yml
 #
 # List every disk from: sudo smartctl --scan
 # RAID/virtual disks: see https://github.com/AnalogJ/scrutiny/blob/master/README.md#raidvirtual-drives

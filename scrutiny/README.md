@@ -11,13 +11,13 @@ Also on Docker Hub as [`analogj/scrutiny`](https://hub.docker.com/r/analogj/scru
 | Path | Purpose |
 |------|---------|
 | `docker-compose.yml` | Omnibus stack; **`include`s `docker-compose.devices.yml`** |
-| `docker-compose.devices.example.yml` | Template — copy to `docker-compose.devices.yml` and list your disks |
+| `docker-compose.devices.yml.example` | Template — copy to `docker-compose.devices.yml` and list your disks |
 | `docker-compose.devices.yml` | Your device paths (gitignored; create from example) |
 | `env.example` | Copy to `.env` — image tag, ports, cron |
 | `config/` | Optional `scrutiny.yaml` / `collector.yaml` (gitignored) |
 | `influxdb/` | SMART history database (gitignored) |
 
-Same idea as **`env.example` → `.env`**, but for disks: **`docker-compose.devices.example.yml` → `docker-compose.devices.yml`**.
+Same idea as **`env.example` → `.env`**, but for disks: **`docker-compose.devices.yml.example` → `docker-compose.devices.yml`**.
 
 ## Before you start
 
@@ -31,7 +31,7 @@ Same idea as **`env.example` → `.env`**, but for disks: **`docker-compose.devi
 ```bash
 cd ~/docker-apps/scrutiny
 cp env.example .env
-cp docker-compose.devices.example.yml docker-compose.devices.yml
+cp docker-compose.devices.yml.example docker-compose.devices.yml
 nano docker-compose.devices.yml   # your /dev/... paths
 nano .env                         # ports, image tag if needed
 docker compose up -d

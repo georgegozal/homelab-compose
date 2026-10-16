@@ -23,3 +23,12 @@ caddy/conf/path-available/*
 !caddy/conf/path-available/example-*
 caddy/site/*
 !caddy/site/.gitkeep
+
+# Homepage — local config (copy from *.example; do not commit)
+homepage/config/services.yaml
+homepage/config/logs/
+homepage/config/bookmarks.yaml
+homepage/config/custom.css
+homepage/config/custom.js
+homepage/config/kubernetes.yaml
+homepage/config/proxmox.yaml
