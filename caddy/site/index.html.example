@@ -34,20 +34,20 @@
     <section>
       <h2>Apps</h2>
       <ul>
-        <li><a href="/pihole/admin/">Pi-hole<span class="desc">DNS ad blocking</span></a></li>
-        <li><a href="/convertx/">ConvertX<span class="desc">File converter</span></a></li>
-        <li><a href="/scrutiny/web/">Scrutiny<span class="desc">Disk SMART health</span></a></li>
-        <li><a href="#" data-port="8089" class="port-link">IT-Tools<span class="desc">Developer utilities</span></a></li>
-        <li><a href="#" class="smb-link">Samba shares<span class="desc">Opens in file manager (smb://)</span></a></li>
+        <li><a href="/pihole/admin/" target="_blank" rel="noopener noreferrer">Pi-hole<span class="desc">DNS ad blocking</span></a></li>
+        <li><a href="/convertx/" target="_blank" rel="noopener noreferrer">ConvertX<span class="desc">File converter</span></a></li>
+        <li><a href="/scrutiny/web/" target="_blank" rel="noopener noreferrer">Scrutiny<span class="desc">Disk SMART health</span></a></li>
+        <li><a href="#" data-port="8089" class="port-link" target="_blank" rel="noopener noreferrer">IT-Tools<span class="desc">Developer utilities</span></a></li>
+        <li><a href="#" class="smb-link" target="_blank" rel="noopener noreferrer">Samba shares<span class="desc">Opens in file manager (smb://)</span></a></li>
       </ul>
     </section>
 
     <section>
       <h2>Management</h2>
       <ul>
-        <li><a href="#" data-port="3001" class="port-link">Uptime Kuma<span class="desc">Monitoring</span></a></li>
-        <li><a href="#" data-port="9443" data-https="1" class="port-link">Portainer<span class="desc">Docker UI</span></a></li>
-        <li><a href="#" data-port="3030" class="port-link">Grafana<span class="desc">Metrics</span></a></li>
+        <li><a href="#" data-port="3001" class="port-link" target="_blank" rel="noopener noreferrer">Uptime Kuma<span class="desc">Monitoring</span></a></li>
+        <li><a href="#" data-port="9443" data-https="1" class="port-link" target="_blank" rel="noopener noreferrer">Portainer<span class="desc">Docker UI</span></a></li>
+        <li><a href="#" data-port="3030" class="port-link" target="_blank" rel="noopener noreferrer">Grafana<span class="desc">Metrics</span></a></li>
       </ul>
     </section>
   </main>
