@@ -23,6 +23,7 @@ caddy/conf/path-available/*
 !caddy/conf/path-available/example-*
 caddy/site/*
 !caddy/site/.gitkeep
+!caddy/site/index.html.example
 
 # Homepage — local config (copy from *.example; do not commit)
 homepage/config/services.yaml

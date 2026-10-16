@@ -19,7 +19,8 @@ Follows the **official Docker Compose example**: mount **`conf/`** at **`/etc/ca
 | `./conf/sites-enabled/` | `/etc/caddy/sites-enabled/` (gitignored — symlinks and enabled sites stay local) |
 | `./conf/path-available/` | Path route snippets for **`:80`** (only `example-*` tracked) |
 | `./conf/path-enabled/` | Enabled path snippets (gitignored; symlink from `path-available/`) |
-| `./site/` | `/srv` (static files, optional) |
+| `./site/index.html.example` | Copy to `index.html` — simple homelab link page (gitignored) |
+| `./site/` | `/srv` (static files; `index.html` at `/`) |
 
 `Caddyfile.example`: **`:80`** runs **`import path-enabled/*`**, then static **`/srv`**, plus **`import sites-enabled/*`** for extra hostnames (e.g. `homepage.lan`).
 
@@ -31,17 +32,20 @@ TLS certificates and ACME state live in volume **`caddy_data`** (`/data`) — do
 cd ~/docker-apps/caddy
 cp env.example .env
 cp conf/Caddyfile.example conf/Caddyfile
+cp site/index.html.example site/index.html
 docker compose up -d
 docker compose logs -f caddy
 ```
 
-Edit `conf/Caddyfile` for your LAN. Quick check: put `index.html` in `./site/`, then `curl -s http://127.0.0.1/`.
+Edit `conf/Caddyfile` for your LAN and customize `site/index.html` (links, sections). Reload Caddy after config changes; refresh the browser after HTML edits. Quick check: `curl -sI http://127.0.0.1/ | head -1`.
+
+A static landing page avoids running a separate dashboard container (e.g. [Homepage](../homepage/)) if you only need links.
 
 ## Enable a site (nginx-style)
 
 Live vhosts are **gitignored** (`vaultwarden.caddy`, symlinks under `sites-enabled/`, etc.) — only **`example-*`** templates stay in the repo (like `.env` vs `env.example`).
 
-1. **Hostname** vhost: copy `conf/sites-available/example-homepage.caddy` → edit → symlink into `conf/sites-enabled/`.
+1. **Hostname** vhost: copy `conf/sites-available/example-homepage.caddy` → edit → symlink into `conf/sites-enabled/` (optional; for proxying to another app on a `.lan` name).
 2. **Path** on **`:80`** (e.g. [Scrutiny](../scrutiny/) at `/scrutiny/web/`, [Pi-hole](../pi-hole/) at `/pihole/admin/`): symlink the matching `conf/path-available/example-*.caddy` into `conf/path-enabled/`.
 3. Symlink host vhosts into `conf/sites-enabled/`:
 
