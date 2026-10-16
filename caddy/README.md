@@ -21,6 +21,7 @@ Follows the **official Docker Compose example**: mount **`conf/`** at **`/etc/ca
 | `./conf/path-enabled/` | Enabled path snippets (gitignored; symlink from `path-available/`) |
 | `./site/index.html.example` | Copy to `index.html` — simple homelab link page (gitignored) |
 | `./site/` | `/srv` (static files; `index.html` at `/`) |
+| `./docs/homelab.jpg` | Optional screenshot for this README (not mounted into the container) |
 
 `Caddyfile.example`: **`:80`** runs **`import path-enabled/*`**, then static **`/srv`**, plus **`import sites-enabled/*`** for extra hostnames (e.g. `homepage.lan`).
 
@@ -40,6 +41,14 @@ docker compose logs -f caddy
 Edit `conf/Caddyfile` for your LAN and customize `site/index.html` (links, sections). Reload Caddy after config changes; refresh the browser after HTML edits. Quick check: `curl -sI http://127.0.0.1/ | head -1`.
 
 A static landing page avoids running a separate dashboard container (e.g. [Homepage](../homepage/)) if you only need links.
+
+## Landing page
+
+Path routes (Pi-hole, ConvertX, Scrutiny, …) stay on **`:80`**; **`site/index.html`** is the dashboard at **`/`** on your LAN IP or **`raspberrypi.local`**.
+
+![Homelab landing page served by Caddy at /](docs/homelab.jpg)
+
+Add or replace **`docs/homelab.jpg`** when you update the UI (screenshot for repo docs only — not served by Caddy).
 
 ## Enable a site (nginx-style)
 
