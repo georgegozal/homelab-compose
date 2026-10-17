@@ -11,16 +11,17 @@ scrutiny/docker-compose.devices.yml
 pi-hole/etc-pihole/*
 !pi-hole/etc-pihole/.gitkeep
 
-# Caddy — live config (copy from Caddyfile.example / example-* templates; do not commit)
+# Caddy — live config (copy from *.example templates; do not commit)
 caddy/conf/Caddyfile
 caddy/conf/sites-enabled/*
 !caddy/conf/sites-enabled/.gitkeep
 caddy/conf/sites-available/*
-!caddy/conf/sites-available/example-*
+!caddy/conf/sites-available/.gitkeep
+!caddy/conf/sites-available/*.caddy.example
 caddy/conf/path-enabled/*
 !caddy/conf/path-enabled/.gitkeep
 caddy/conf/path-available/*
-!caddy/conf/path-available/example-*
+!caddy/conf/path-available/*.caddy.example
 caddy/site/*
 !caddy/site/.gitkeep
 !caddy/site/index.html.example

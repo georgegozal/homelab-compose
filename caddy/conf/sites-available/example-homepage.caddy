@@ -1,9 +1,0 @@
-# Template — not loaded until enabled:
-#   cd conf && ln -sf ../sites-available/example-homepage.caddy sites-enabled/example-homepage.caddy
-#   docker compose exec -w /etc/caddy caddy caddy reload
-#
-# Replace hostname and upstream for your LAN/DNS setup.
-
-homepage.lan {
-	reverse_proxy host.docker.internal:3010
-}

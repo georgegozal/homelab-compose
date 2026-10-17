@@ -83,11 +83,11 @@ Enable the template in [Caddy](../caddy/):
 
 ```bash
 cd ~/docker-apps/caddy/conf
-ln -sf ../path-available/example-pihole.caddy path-enabled/pihole.caddy
+cp path-available/pihole.caddy.example path-enabled/pihole.caddy
 cd ~/docker-apps/caddy && docker compose exec -w /etc/caddy caddy caddy reload
 ```
 
-See `caddy/conf/path-available/example-pihole.caddy` for the `@piholeRoot` redirect + `strip_prefix` block.
+See `caddy/conf/path-available/pihole.caddy.example` for the `@piholeRoot` redirect + `strip_prefix` block.
 
 Use the admin at **`http://<caddy-host>/pihole/admin/`**, not `http://<pi-ip>:8080/admin`, while the prefix is set.
 

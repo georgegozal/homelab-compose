@@ -9,7 +9,7 @@
 # domain name.
 
 :80 {
-	# Path proxies — symlink templates from path-available/ into path-enabled/
+	# Path proxies — cp path-available/*.caddy.example → path-enabled/*.caddy
 	import path-enabled/*
 
 	# Landing page: cp site/index.html.example site/index.html (gitignored)

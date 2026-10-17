@@ -15,15 +15,15 @@ Follows the **official Docker Compose example**: mount **`conf/`** at **`/etc/ca
 | `./conf/` | `/etc/caddy/` |
 | `./conf/Caddyfile` | `/etc/caddy/Caddyfile` (local; copy from `Caddyfile.example`) |
 | `./conf/Caddyfile.example` | Template for `Caddyfile` |
-| `./conf/sites-available/` | `/etc/caddy/sites-available/` (only `example-*` tracked; your `*.caddy` are gitignored) |
-| `./conf/sites-enabled/` | `/etc/caddy/sites-enabled/` (gitignored — symlinks and enabled sites stay local) |
-| `./conf/path-available/` | Path route snippets for **`:80`** (only `example-*` tracked) |
-| `./conf/path-enabled/` | Enabled path snippets (gitignored; symlink from `path-available/`) |
+| `./conf/sites-available/` | `/etc/caddy/sites-available/` (your `*.caddy` vhosts are gitignored) |
+| `./conf/sites-enabled/` | `/etc/caddy/sites-enabled/` (gitignored — symlinks to enabled vhosts) |
+| `./conf/path-available/` | Path route templates (`*.caddy.example` tracked) for **`:80`** |
+| `./conf/path-enabled/` | Enabled path snippets (gitignored; copy from `path-available/*.caddy.example`) |
 | `./site/index.html.example` | Copy to `index.html` — simple homelab link page (gitignored) |
 | `./site/` | `/srv` (static files; `index.html` at `/`) |
 | `./docs/homelab.jpg` | Optional screenshot for this README (not mounted into the container) |
 
-`Caddyfile.example`: **`:80`** runs **`import path-enabled/*`**, then static **`/srv`**, plus **`import sites-enabled/*`** for extra hostnames (e.g. `homepage.lan`).
+`Caddyfile.example`: **`:80`** runs **`import path-enabled/*`**, then static **`/srv`**, plus **`import sites-enabled/*`** for extra hostnames (e.g. `vaultwarden.lan`).
 
 TLS certificates and ACME state live in volume **`caddy_data`** (`/data`) — do not treat as a cache. Config cache may use **`caddy_config`** (`/config`).
 
@@ -52,22 +52,20 @@ Add or replace **`docs/homelab.jpg`** when you update the UI (screenshot for rep
 
 ## Enable a site (nginx-style)
 
-Live vhosts are **gitignored** (`vaultwarden.caddy`, symlinks under `sites-enabled/`, etc.) — only **`example-*`** templates stay in the repo (like `.env` vs `env.example`).
+Path templates use **`*.caddy.example` → `path-enabled/*.caddy`** (same idea as `env.example` → `.env`). Live **`path-enabled/`** and **`sites-enabled/`** stay gitignored.
 
-1. **Hostname** vhost: copy `conf/sites-available/example-homepage.caddy` → edit → symlink into `conf/sites-enabled/` (optional; for proxying to another app on a `.lan` name).
-2. **Path** on **`:80`** (e.g. [Scrutiny](../scrutiny/) at `/scrutiny/web/`, [Pi-hole](../pi-hole/) at `/pihole/admin/`): symlink the matching `conf/path-available/example-*.caddy` into `conf/path-enabled/`.
-3. Symlink host vhosts into `conf/sites-enabled/`:
+1. **Path** on **`:80`** (e.g. [Pi-hole](../pi-hole/) at `/pihole/admin/`, [Scrutiny](../scrutiny/) at `/scrutiny/web/`):
 
 ```bash
 cd ~/docker-apps/caddy/conf
-ln -sf ../sites-available/example-homepage.caddy sites-enabled/example-homepage.caddy
-ln -sf ../path-available/example-scrutiny.caddy path-enabled/scrutiny.caddy
-ln -sf ../path-available/example-pihole.caddy path-enabled/pihole.caddy
+cp path-available/pihole.caddy.example path-enabled/pihole.caddy
+cp path-available/scrutiny.caddy.example path-enabled/scrutiny.caddy
+# edit path-enabled/*.caddy if ports or paths differ
 ```
 
-For `*.lan` hostnames, point DNS at the Caddy host (Pi-hole **Local DNS** or `/etc/hosts`).
+2. **Hostname** vhost (optional): add `conf/sites-available/myapp.caddy`, then `ln -sf ../sites-available/myapp.caddy sites-enabled/myapp.caddy`. For `*.lan` names, point DNS at the Caddy host (Pi-hole **Local DNS** or `/etc/hosts`).
 
-4. Validate and **graceful reload** (official method):
+3. Validate and **graceful reload** (official method):
 
 ```bash
 cd ~/docker-apps/caddy
@@ -75,7 +73,7 @@ docker compose exec -w /etc/caddy caddy caddy validate
 docker compose exec -w /etc/caddy caddy caddy reload
 ```
 
-5. Disable: remove the symlink under `conf/sites-enabled/` or `conf/path-enabled/` and run `caddy reload` again.
+4. Disable: remove the file or symlink under `conf/sites-enabled/` or `conf/path-enabled/` and run `caddy reload` again.
 
 ## Ports & capabilities
 

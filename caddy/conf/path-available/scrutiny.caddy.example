@@ -1,5 +1,5 @@
-# Scrutiny at /scrutiny/web/ — enable:
-#   cd conf && ln -sf ../path-available/example-scrutiny.caddy path-enabled/scrutiny.caddy
+# Copy to path-enabled/scrutiny.caddy (gitignored):
+#   cd conf && cp path-available/scrutiny.caddy.example path-enabled/scrutiny.caddy
 #
 # Requires scrutiny .env: SCRUTINY_WEB_LISTEN_BASEPATH=/scrutiny and COLLECTOR_API_ENDPOINT (see ../scrutiny/env.example).
 # Forward full path (do not use handle_path). Upstream: host SCRUTINY_WEB_PORT (default 8088).

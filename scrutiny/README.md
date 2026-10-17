@@ -60,7 +60,15 @@ Default **8088** for the dashboard avoids clashing with **Pi-hole** on **8080**.
 
 Path-based proxies need **both** env vars in `.env` (see `env.example`) — otherwise Scrutiny redirects the browser to `/web` instead of `/scrutiny/web`. Upstream: [TROUBLESHOOTING_REVERSE_PROXY.md](https://github.com/AnalogJ/scrutiny/blob/master/docs/TROUBLESHOOTING_REVERSE_PROXY.md).
 
-After changing them: `docker compose up -d --force-recreate`. Enable [Caddy](../caddy/) path snippet: `ln -sf ../path-available/example-scrutiny.caddy path-enabled/scrutiny.caddy` then reload. Open **`http://<caddy-host>/scrutiny/web/`**.
+After changing them: `docker compose up -d --force-recreate`. Enable [Caddy](../caddy/) path snippet:
+
+```bash
+cd ~/docker-apps/caddy/conf
+cp path-available/scrutiny.caddy.example path-enabled/scrutiny.caddy
+cd ~/docker-apps/caddy && docker compose exec -w /etc/caddy caddy caddy reload
+```
+
+Open **`http://<caddy-host>/scrutiny/web/`**.
 
 ## Config & alerts
 
