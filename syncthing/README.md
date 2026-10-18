@@ -41,7 +41,7 @@ Open the web UI:
 - **From your laptop (no open LAN GUI yet):** SSH tunnel, then open **`http://localhost:8384`**:
 
   ```bash
-  ssh -L 8384:127.0.0.1:8384 george@192.168.1.242
+  ssh -L 8384:127.0.0.1:8384 USER@192.168.0.10
   ```
 
 - **LAN browser (`http://<pi-ip>:8384`):** In **Actions → Settings → GUI**, set **username and password first**, then change listen address to **`0.0.0.0:8384`** (or `STGUIADDRESS=0.0.0.0:8384` in `.env` and `docker compose up -d --force-recreate`). Password before `0.0.0.0` avoids a briefly unprotected GUI on the network.

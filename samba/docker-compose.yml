@@ -12,7 +12,7 @@ services:
       GROUPID: ${GROUPID:-1000}
     volumes:
       # Host path → container path. Use absolute paths (Compose does not expand ~).
-      - ${SHARE_PATH:-/home/george/shares}:/mount
+      - ${SHARE_PATH:?Set SHARE_PATH in .env (absolute path)}:/mount
     # -u "user;password"  -s "name;path;browse;readonly;guest;users"
     command: >
       -u "${SAMBA_USER};${SAMBA_PASSWORD}"

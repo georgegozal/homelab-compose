@@ -15,7 +15,7 @@ LAN SMB file share — runs on any Docker host (Pi, client server, NAS box).
 
 ```bash
 git clone git@github.com:georgegozal/docker-apps.git
-# or: scp -r docker-apps george@raspberrypi:~/
+# or: scp -r docker-apps USER@your-host:~/
 ```
 
 2. On the server:
@@ -44,7 +44,7 @@ sudo usermod -aG docker $USER
 4. Start:
 
 ```bash
-mkdir -p /home/george/shares
+mkdir -p /path/to/shares   # same as SHARE_PATH in .env
 docker compose up -d
 docker compose ps
 docker compose logs -f samba   # Ctrl+C to stop following
@@ -71,7 +71,7 @@ Using the IP usually works; reason is unclear (mDNS / SMB client quirks).
 smb://192.168.0.10/shares
 ```
 
-User: value of `SAMBA_USER` (default `george`)  
+User: value of `SAMBA_USER` in `.env`  
 Password: value of `SAMBA_PASSWORD`
 
 **Mount in terminal:**
@@ -79,7 +79,7 @@ Password: value of `SAMBA_PASSWORD`
 ```bash
 sudo mkdir -p /mnt/pi
 sudo mount -t cifs //192.168.0.10/shares /mnt/pi \
-  -o username=george,uid=$(id -u),gid=$(id -g)
+  -o username=YOUR_SAMBA_USER,uid=$(id -u),gid=$(id -g)
 ```
 
 Unmount:
@@ -93,8 +93,8 @@ sudo umount /mnt/pi
 In `.env` (absolute paths only — Compose does **not** expand `~`):
 
 ```bash
-SHARE_PATH=/home/george/shares
-SHARE_PATH=/home/george/Downloads
+SHARE_PATH=/home/USER/shares
+SHARE_PATH=/home/USER/Downloads
 SHARE_PATH=/mnt/usb/backup
 ```
 
@@ -102,7 +102,7 @@ In `docker-compose.yml`, the bind is:
 
 ```yaml
 volumes:
-  - ${SHARE_PATH:-/home/george/shares}:/mount
+  - ${SHARE_PATH:?Set SHARE_PATH in .env}:/mount
 ```
 
 To add a second share later:
@@ -153,8 +153,8 @@ sudo ufw allow 139/tcp
 
 ```bash
 sudo apt install -y smbclient
-smbclient -L //192.168.0.10 -U george
-smbclient //192.168.0.10/shares -U george
+smbclient -L //192.168.0.10 -U YOUR_SAMBA_USER
+smbclient //192.168.0.10/shares -U YOUR_SAMBA_USER
 ```
 
 If `smbclient` works but Thunar still fails with “Invalid argument”, pin SMB dialects

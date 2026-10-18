@@ -2,7 +2,7 @@
 
 Self-hosted Docker Compose stacks for homelab, Raspberry Pi, and client servers.
 
-Each app lives in its own folder. Copy `env.example` to `.env`, adjust values, then run `docker compose up -d` from that folder. Some stacks also ship **`*.yaml.example` / `*.yml.example`** (copy to the same name without `.example`) — see each app’s README.
+Each app lives in its own folder. Copy `env.example` to `.env`, adjust values (use **your** paths and hostnames — templates are placeholders), then run `docker compose up -d` from that folder. Some stacks also ship **`*.yaml.example` / `*.yml.example`** (copy to the same name without `.example`) — see each app’s README.
 
 ## Apps
 
