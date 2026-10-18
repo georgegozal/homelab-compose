@@ -1,0 +1,26 @@
+# Official image: https://hub.docker.com/r/syncthing/syncthing
+# Docker notes: https://github.com/syncthing/syncthing/blob/main/README-Docker.md
+# Host networking is recommended for LAN discovery (avoid bridge 172.17.x only).
+services:
+  syncthing:
+    image: ${SYNCTHING_IMAGE:-syncthing/syncthing:latest}
+    container_name: syncthing
+    hostname: ${SYNCTHING_HOSTNAME:-syncthing}
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      UMASK: ${UMASK:-002}
+      STGUIADDRESS: ${STGUIADDRESS:-}
+    volumes:
+      - ${SYNCTHING_HOME:?Set SYNCTHING_HOME in .env (absolute path)}:/var/syncthing
+      - ${SYNC_FOLDER:?Set SYNC_FOLDER in .env (absolute path)}:/sync
+    healthcheck:
+      test: curl -fkLsS -m 2 127.0.0.1:8384/rest/noauth/health | grep -o --color=never OK || exit 1
+      interval: 1m
+      timeout: 10s
+      retries: 3
+      start_period: 30s

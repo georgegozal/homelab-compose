@@ -4,6 +4,8 @@ samba/shares/
 uptime-kuma/data/
 wireguard/config/
 convertx/data/
+syncthing/data/*
+!syncthing/data/.gitkeep
 vaultwarden/data/
 scrutiny/config/
 scrutiny/influxdb/
