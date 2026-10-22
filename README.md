@@ -16,6 +16,7 @@ Each app lives in its own folder. Copy `env.example` to `.env`, adjust values (u
 | [vaultwarden](./vaultwarden/) | Password manager (Bitwarden-compatible) | [vaultwarden/README.md](./vaultwarden/README.md) |
 | [miniflux](./miniflux/) | RSS / Atom feed reader | [miniflux/README.md](./miniflux/README.md) |
 | [mealie](./mealie/) | Recipes, meal plans, shopping lists | [mealie/README.md](./mealie/README.md) |
+| [immich](./immich/) | Photo/video library (heavy — not Pi-first) | [immich/README.md](./immich/README.md) |
 
 ## Management / ops
 

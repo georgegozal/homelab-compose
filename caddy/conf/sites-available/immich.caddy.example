@@ -1,0 +1,11 @@
+# Copy and enable (gitignored live files):
+#   cp sites-available/immich.caddy.example sites-available/immich.caddy
+#   ln -sf ../sites-available/immich.caddy sites-enabled/immich.caddy
+#
+# Immich does NOT support URL path prefixes (e.g. /immich). Use a hostname.
+# Point immich.lan at this host (Pi-hole Local DNS or /etc/hosts).
+# Upstream UI port: 2283 — https://docs.immich.app/administration/reverse-proxy
+
+http://immich.lan {
+	reverse_proxy host.docker.internal:2283
+}
