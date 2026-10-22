@@ -1,0 +1,12 @@
+# Copy and enable (gitignored live files):
+#   cp sites-available/mealie.caddy.example sites-available/mealie.caddy
+#   ln -sf ../sites-available/mealie.caddy sites-enabled/mealie.caddy
+#
+# Mealie does NOT support URL path prefixes (e.g. /mealie). Use a hostname.
+# Point mealie.lan at this host (Pi-hole Local DNS or /etc/hosts).
+# Set mealie .env: BASE_URL=http://mealie.lan  (no trailing slash)
+# Upstream port: host MEALIE_PORT (default 9925) → container 9000.
+
+http://mealie.lan {
+	reverse_proxy host.docker.internal:9925
+}

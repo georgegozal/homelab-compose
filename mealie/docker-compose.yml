@@ -1,0 +1,22 @@
+# https://docs.mealie.io/documentation/getting-started/installation/sqlite/
+# Image: https://github.com/mealie-recipes/mealie/pkgs/container/mealie (amd64 + arm64)
+services:
+  mealie:
+    image: ${MEALIE_IMAGE:-ghcr.io/mealie-recipes/mealie:v3.29.0}
+    container_name: mealie
+    restart: unless-stopped
+    ports:
+      - "${MEALIE_PORT:-9925}:9000"
+    deploy:
+      resources:
+        limits:
+          # Upstream tip: caps Python idle RAM on hosts with lots of memory
+          memory: ${MEALIE_MEMORY_LIMIT:-1000M}
+    volumes:
+      - ./data:/app/data
+    environment:
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-UTC}
+      BASE_URL: ${BASE_URL:-http://localhost:9925}

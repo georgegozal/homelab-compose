@@ -12,6 +12,8 @@ syncthing/data/*
 vaultwarden/data/
 miniflux/data/*
 !miniflux/data/.gitkeep
+mealie/data/*
+!mealie/data/.gitkeep
 scrutiny/config/
 scrutiny/influxdb/
 scrutiny/docker-compose.devices.yml

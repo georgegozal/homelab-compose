@@ -38,6 +38,7 @@
         <li><a href="/convertx/" target="_blank" rel="noopener noreferrer">ConvertX<span class="desc">File converter</span></a></li>
         <li><a href="/miniflux/" target="_blank" rel="noopener noreferrer">Miniflux<span class="desc">RSS reader</span></a></li>
         <li><a href="/scrutiny/web/" target="_blank" rel="noopener noreferrer">Scrutiny<span class="desc">Disk SMART health</span></a></li>
+        <li><a href="#" data-port="9925" class="port-link" target="_blank" rel="noopener noreferrer">Mealie<span class="desc">Recipes & meal plans</span></a></li>
         <li><a href="#" data-port="8089" class="port-link" target="_blank" rel="noopener noreferrer">IT-Tools<span class="desc">Developer utilities</span></a></li>
         <li><a href="#" class="smb-link" target="_blank" rel="noopener noreferrer">Samba shares<span class="desc">Opens in file manager (smb://)</span></a></li>
         <li><a href="#" data-port="8384" class="port-link" target="_blank" rel="noopener noreferrer">Syncthing<span class="desc">Folder sync (set GUI password)</span></a></li>
