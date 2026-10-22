@@ -64,7 +64,7 @@ cp path-available/miniflux.caddy.example path-enabled/miniflux.caddy
 # edit path-enabled/*.caddy if ports or paths differ
 ```
 
-2. **Hostname** vhost (optional): add `conf/sites-available/myapp.caddy`, then `ln -sf ../sites-available/myapp.caddy sites-enabled/myapp.caddy`. For `*.lan` names, point DNS at the Caddy host (Pi-hole **Local DNS** or `/etc/hosts`). Examples: [Mealie](../mealie/) (`mealie.caddy.example`), [Immich](../immich/) (`immich.caddy.example`) — both need a hostname or host port (**not** a path prefix).
+2. **Hostname** vhost (optional): add `conf/sites-available/myapp.caddy`, then `ln -sf ../sites-available/myapp.caddy sites-enabled/myapp.caddy`. For `*.lan` names, point DNS at the Caddy host (Pi-hole **Local DNS** or `/etc/hosts`). Examples: [Mealie](../mealie/), [Immich](../immich/), [Glances](../glances/) (`*.caddy.example`) — hostname or host port (**not** a path prefix for Mealie/Immich).
 
 3. Validate and **graceful reload** (official method):
 

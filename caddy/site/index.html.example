@@ -50,6 +50,7 @@
       <h2>Management</h2>
       <ul>
         <li><a href="#" data-port="3001" class="port-link" target="_blank" rel="noopener noreferrer">Uptime Kuma<span class="desc">Monitoring</span></a></li>
+        <li><a href="#" data-port="61208" class="port-link" target="_blank" rel="noopener noreferrer">Glances<span class="desc">Host & Docker live stats</span></a></li>
         <li><a href="#" data-port="9443" data-https="1" class="port-link" target="_blank" rel="noopener noreferrer">Portainer<span class="desc">Docker UI</span></a></li>
         <li><a href="#" data-port="3030" class="port-link" target="_blank" rel="noopener noreferrer">Grafana<span class="desc">Metrics</span></a></li>
       </ul>

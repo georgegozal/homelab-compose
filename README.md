@@ -26,6 +26,7 @@ Each app lives in its own folder. Copy `env.example` to `.env`, adjust values (u
 | [uptime-kuma](./uptime-kuma/) | Uptime monitoring & alerts | [uptime-kuma/README.md](./uptime-kuma/README.md) |
 | [portainer](./portainer/) | Docker management UI | [portainer/README.md](./portainer/README.md) |
 | [grafana](./grafana/) | Metrics (Grafana + Prometheus) | [grafana/README.md](./grafana/README.md) |
+| [glances](./glances/) | Live host / Docker resource monitor | [glances/README.md](./glances/README.md) |
 | [scrutiny](./scrutiny/) | Disk SMART health dashboard | [scrutiny/README.md](./scrutiny/README.md) |
 | [caddy](./caddy/) | Reverse proxy (sites-available / sites-enabled) | [caddy/README.md](./caddy/README.md) |
 

@@ -1,0 +1,21 @@
+# Copy and enable (gitignored live files):
+#   cp sites-available/glances.caddy.example sites-available/glances.caddy
+#   ln -sf ../sites-available/glances.caddy sites-enabled/glances.caddy
+#
+# Glances uses network_mode: host — Web UI on host :61208.
+# Point glances.lan at this host (Pi-hole Local DNS or /etc/hosts).
+#
+# Protect with Caddy basic_auth (Glances has no login of its own).
+# Generate a bcrypt hash (interactive — avoids shell history):
+#   docker run --rm -it caddy:2-alpine caddy hash-password
+# Replace the placeholder hash below with the printed $2a$… value.
+# Format inside basic_auth:  username<space>bcrypt-hash
+# See glances/README.md for details.
+
+http://glances.lan {
+	basic_auth {
+		# CHANGE ME — placeholder hash is not a real password
+		viewer $2a$14$XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+	}
+	reverse_proxy host.docker.internal:61208
+}

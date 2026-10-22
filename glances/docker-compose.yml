@@ -1,0 +1,30 @@
+# https://glances.readthedocs.io/en/latest/docker.html
+# Upstream compose: https://github.com/nicolargo/glances/blob/develop/docker-compose/docker-compose.yml
+# Image: https://hub.docker.com/r/nicolargo/glances (amd64 + arm64)
+services:
+  glances:
+    image: ${GLANCES_IMAGE:-nicolargo/glances:latest-full}
+    container_name: glances
+    restart: unless-stopped
+    pid: host
+    network_mode: host
+    read_only: true
+    volumes:
+      - /:/rootfs:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /etc/os-release:/etc/os-release:ro
+      # Optional: cp glances.conf.example glances.conf — then uncomment:
+      # - ./glances.conf:/glances/conf/glances.conf:ro
+    tmpfs:
+      - /tmp
+    environment:
+      # Web UI on host port 61208 (network_mode: host). Add -C /glances/conf/glances.conf when using a conf file.
+      GLANCES_OPT: ${GLANCES_OPT:--w}
+      TZ: ${TZ:-UTC}
+      PYTHONPYCACHEPREFIX: /tmp/py_caches
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:61208/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

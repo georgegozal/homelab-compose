@@ -1,0 +1,13 @@
+# Optional — copy to glances.conf and mount in docker-compose.yml (see README).
+# Docs: https://glances.readthedocs.io/en/latest/config.html
+#
+# Protect Web UI / API with a password hash from:
+#   docker run --rm -it nicolargo/glances:latest-full glances --set-password
+# Then set under [outputs]:
+#   password = <hash>
+
+[global]
+refresh = 2
+
+[outputs]
+# password =

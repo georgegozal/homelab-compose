@@ -18,6 +18,7 @@ immich/library/*
 !immich/library/.gitkeep
 immich/postgres/*
 !immich/postgres/.gitkeep
+glances/glances.conf
 scrutiny/config/
 scrutiny/influxdb/
 scrutiny/docker-compose.devices.yml
