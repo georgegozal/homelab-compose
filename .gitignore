@@ -1,5 +1,8 @@
 .env
 **/.env
+
+# Local AI / editor instructions (not shared in public repo)
+AGENTS.md
 samba/shares/
 uptime-kuma/data/
 wireguard/config/
@@ -7,6 +10,8 @@ convertx/data/
 syncthing/data/*
 !syncthing/data/.gitkeep
 vaultwarden/data/
+miniflux/data/*
+!miniflux/data/.gitkeep
 scrutiny/config/
 scrutiny/influxdb/
 scrutiny/docker-compose.devices.yml

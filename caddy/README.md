@@ -60,6 +60,7 @@ Path templates use **`*.caddy.example` → `path-enabled/*.caddy`** (same idea a
 cd ~/docker-apps/caddy/conf
 cp path-available/pihole.caddy.example path-enabled/pihole.caddy
 cp path-available/scrutiny.caddy.example path-enabled/scrutiny.caddy
+cp path-available/miniflux.caddy.example path-enabled/miniflux.caddy
 # edit path-enabled/*.caddy if ports or paths differ
 ```
 

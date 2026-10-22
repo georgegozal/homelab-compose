@@ -1,0 +1,10 @@
+# Copy to path-enabled/miniflux.caddy (gitignored):
+#   cd conf && cp path-available/miniflux.caddy.example path-enabled/miniflux.caddy
+#
+# Requires miniflux .env: BASE_URL=http://<host>/miniflux (no trailing slash; see ../miniflux/env.example).
+# Forward full path (do not strip_prefix). Upstream: host MINIFLUX_PORT (default 8085).
+
+redir /miniflux /miniflux/ permanent
+handle /miniflux* {
+	reverse_proxy host.docker.internal:8085
+}

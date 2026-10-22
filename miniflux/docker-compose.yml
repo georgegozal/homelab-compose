@@ -1,0 +1,41 @@
+# https://miniflux.app/docs/docker.html
+# Image: https://hub.docker.com/r/miniflux/miniflux (amd64 + arm64)
+services:
+  miniflux:
+    image: ${MINIFLUX_IMAGE:-miniflux/miniflux:latest}
+    container_name: miniflux
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${MINIFLUX_PORT:-8085}:8080"
+    environment:
+      DATABASE_URL: postgres://miniflux:${POSTGRES_PASSWORD}@db/miniflux?sslmode=disable
+      RUN_MIGRATIONS: "1"
+      CREATE_ADMIN: ${CREATE_ADMIN:-1}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      BASE_URL: ${BASE_URL:-http://localhost:8085}
+      # Pi-friendly defaults (upstream: 16 workers / 20 max conns)
+      WORKER_POOL_SIZE: ${WORKER_POOL_SIZE:-4}
+      DATABASE_MAX_CONNS: ${DATABASE_MAX_CONNS:-5}
+    healthcheck:
+      test: ["CMD", "/usr/bin/miniflux", "-healthcheck", "auto"]
+      interval: 30s
+      start_period: 40s
+
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:17-alpine}
+    container_name: miniflux-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: miniflux
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: miniflux
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U miniflux -d miniflux"]
+      interval: 10s
+      start_period: 30s
