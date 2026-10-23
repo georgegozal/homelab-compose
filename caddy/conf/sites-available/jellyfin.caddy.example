@@ -1,0 +1,12 @@
+# Copy and enable (gitignored live files):
+#   cp sites-available/jellyfin.caddy.example sites-available/jellyfin.caddy
+#   ln -sf ../sites-available/jellyfin.caddy sites-enabled/jellyfin.caddy
+#
+# Use a hostname (not /jellyfin path) for fewer proxy issues.
+# Point jellyfin.lan at this host (Pi-hole Local DNS or /etc/hosts).
+# Set jellyfin .env: JELLYFIN_PUBLISHED_SERVER_URL=http://jellyfin.lan
+# Upstream: host JELLYFIN_PORT (default 8096).
+
+http://jellyfin.lan {
+	reverse_proxy host.docker.internal:8096
+}

@@ -14,6 +14,11 @@ miniflux/data/*
 !miniflux/data/.gitkeep
 mealie/data/*
 !mealie/data/.gitkeep
+jellyfin/config/*
+!jellyfin/config/.gitkeep
+jellyfin/cache/*
+!jellyfin/cache/.gitkeep
+jellyfin/docker-compose.devices.yml
 immich/library/*
 !immich/library/.gitkeep
 immich/postgres/*

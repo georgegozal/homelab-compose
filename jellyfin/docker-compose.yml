@@ -1,0 +1,18 @@
+# https://jellyfin.org/docs/general/installation/container/
+# Image: https://hub.docker.com/r/jellyfin/jellyfin (amd64 + arm64)
+services:
+  jellyfin:
+    image: ${JELLYFIN_IMAGE:-jellyfin/jellyfin:10.10}
+    container_name: jellyfin
+    restart: unless-stopped
+    user: ${PUID:-1000}:${PGID:-1000}
+    ports:
+      - "${JELLYFIN_PORT:-8096}:8096/tcp"
+      - "${JELLYFIN_DISCOVERY_UDP:-7359}:7359/udp"
+    environment:
+      TZ: ${TZ:-UTC}
+      JELLYFIN_PublishedServerUrl: ${JELLYFIN_PUBLISHED_SERVER_URL:-}
+    volumes:
+      - ${JELLYFIN_CONFIG:?Set JELLYFIN_CONFIG in .env (absolute path)}:/config
+      - ${JELLYFIN_CACHE:?Set JELLYFIN_CACHE in .env (absolute path)}:/cache
+      - ${MEDIA_PATH:?Set MEDIA_PATH in .env (absolute path)}:/media:ro
