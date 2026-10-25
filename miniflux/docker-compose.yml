@@ -34,7 +34,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: miniflux
     volumes:
-      - ./data:/var/lib/postgresql/data
+      # Subdir required: Postgres 17+ refuses init if the mount root is non-empty (e.g. .gitkeep).
+      - ./data/pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U miniflux -d miniflux"]
       interval: 10s

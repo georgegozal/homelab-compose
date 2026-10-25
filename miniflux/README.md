@@ -10,7 +10,7 @@ Images: `miniflux/miniflux` (amd64 + arm64) and `postgres:17-alpine`.
 |------|---------|
 | `docker-compose.yml` | Miniflux + Postgres (matches [upstream Compose](https://miniflux.app/docs/docker.html)) |
 | `env.example` | Copy to `.env` — passwords, `BASE_URL`, port |
-| `data/` | Postgres data (gitignored) |
+| `data/pgdata/` | Postgres data (gitignored; do not mount `data/` itself — see upstream Postgres 17 note) |
 
 ## Setup
 
@@ -18,6 +18,7 @@ Images: `miniflux/miniflux` (amd64 + arm64) and `postgres:17-alpine`.
 cd ~/docker-apps/miniflux
 cp env.example .env
 nano .env   # POSTGRES_PASSWORD, ADMIN_PASSWORD, BASE_URL
+mkdir -p data/pgdata
 docker compose up -d
 docker compose logs -f miniflux
 ```
@@ -78,7 +79,8 @@ docker compose exec -T db pg_dump -U miniflux miniflux > miniflux-backup.sql
 
 | Symptom | Check |
 |---------|--------|
-| Container unhealthy / DB errors | `POSTGRES_PASSWORD` set; wait for `db` healthy; `docker compose logs db` |
+| Container unhealthy / DB errors | `POSTGRES_PASSWORD` set; `mkdir -p data/pgdata`; `docker compose logs db` |
+| `initdb: ... directory exists but is not empty` | Remove failed init: `docker compose down`, `rm -rf data/pgdata/*`, ensure compose mounts **`data/pgdata`** not `data/` (`.gitkeep` breaks Postgres 17) |
 | Login / cookie issues | `BASE_URL` matches the URL in the browser |
 | High RAM on Pi | Keep `WORKER_POOL_SIZE` / `DATABASE_MAX_CONNS` modest (see `env.example`) |
 
