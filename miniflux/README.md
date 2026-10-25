@@ -82,6 +82,7 @@ docker compose exec -T db pg_dump -U miniflux miniflux > miniflux-backup.sql
 | Container unhealthy / DB errors | `POSTGRES_PASSWORD` set; `mkdir -p data/pgdata`; `docker compose logs db` |
 | `initdb: ... directory exists but is not empty` | Remove failed init: `docker compose down`, `rm -rf data/pgdata/*`, ensure compose mounts **`data/pgdata`** not `data/` (`.gitkeep` breaks Postgres 17) |
 | Login / cookie issues | `BASE_URL` matches the URL in the browser |
+| `invalid port` parsing `DATABASE_URL` | Old `postgres://` URL + `/` or `@` in password — pull latest compose (libpq form) and recreate `miniflux` |
 | High RAM on Pi | Keep `WORKER_POOL_SIZE` / `DATABASE_MAX_CONNS` modest (see `env.example`) |
 
 Official FAQ (Pi binaries, backups): [miniflux.app/faq.html](https://miniflux.app/faq.html).
