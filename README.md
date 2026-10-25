@@ -18,6 +18,7 @@ Each app lives in its own folder. Copy `env.example` to `.env`, adjust values (u
 | [mealie](./mealie/) | Recipes, meal plans, shopping lists | [mealie/README.md](./mealie/README.md) |
 | [immich](./immich/) | Photo/video library (heavy — not Pi-first) | [immich/README.md](./immich/README.md) |
 | [jellyfin](./jellyfin/) | Media server (direct play on Pi; transcode on stronger hosts) | [jellyfin/README.md](./jellyfin/README.md) |
+| [nextcloud](./nextcloud/) | Personal cloud (official Docker — not NextcloudPi) | [nextcloud/README.md](./nextcloud/README.md) |
 
 ## Management / ops
 

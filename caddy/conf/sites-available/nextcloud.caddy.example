@@ -1,0 +1,12 @@
+# Copy and enable (gitignored live files):
+#   cp sites-available/nextcloud.caddy.example sites-available/nextcloud.caddy
+#   ln -sf ../sites-available/nextcloud.caddy sites-enabled/nextcloud.caddy
+#
+# Use a hostname. Point nextcloud.lan at this host (Pi-hole Local DNS or /etc/hosts).
+# Set nextcloud .env: NEXTCLOUD_TRUSTED_DOMAINS=... nextcloud.lan
+#   OVERWRITEHOST=nextcloud.lan  OVERWRITEPROCOL=http  OVERWRITECLIURL=http://nextcloud.lan
+# Upstream: host NEXTCLOUD_PORT (default 8091).
+
+http://nextcloud.lan {
+	reverse_proxy host.docker.internal:8091
+}
