@@ -138,6 +138,11 @@ backend = systemd
 
 (Only when the default backend does not see your SSH failures — see `man jail.conf`.)
 
+## Related
+
+- [ssh.md](./ssh.md) — keys and `sshd` before relying on bans  
+- [firewall.md](./firewall.md) — limit who can reach SSH at all  
+
 ## References
 
 - [Fail2ban documentation](https://fail2ban.readthedocs.io/)

@@ -42,13 +42,13 @@ Each app lives in its own folder. Copy `env.example` to `.env`, adjust values (u
 
 | Topic | Docs |
 |-------|------|
-| Fail2ban, future host hardening | [docs/README.md](./docs/README.md) |
+| Bootstrap, Docker, SSH, firewall, maintenance | [docs/README.md](./docs/README.md) |
 
 ## Deploy
 
 ```bash
-git clone git@github.com:georgegozal/docker-apps.git
-cd docker-apps/<app-name>
+git clone git@github.com:georgegozal/homelab-compose.git
+cd homelab-compose/<app-name>
 cp env.example .env
 # edit .env
 docker compose up -d
