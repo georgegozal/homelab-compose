@@ -38,6 +38,12 @@ Each app lives in its own folder. Copy `env.example` to `.env`, adjust values (u
 |-----|---------|------|
 | [wireguard](./wireguard/) | WireGuard VPN (Pi-friendly) | [wireguard/README.md](./wireguard/README.md) |
 
+## Host (outside Docker)
+
+| Topic | Docs |
+|-------|------|
+| Fail2ban, future host hardening | [docs/README.md](./docs/README.md) |
+
 ## Deploy
 
 ```bash
