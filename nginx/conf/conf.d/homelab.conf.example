@@ -1,0 +1,18 @@
+# Copy to homelab.conf (gitignored):  cp homelab.conf.example homelab.conf
+#
+# Default HTTP server on port 80 — path proxies first, then static landing page at /.
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+
+    # location blocks from path-enabled/*.conf
+    include /etc/nginx/path-enabled/*.conf;
+
+    location / {
+        root /usr/share/nginx/html;
+        index index.html;
+        try_files $uri $uri/ =404;
+    }
+}

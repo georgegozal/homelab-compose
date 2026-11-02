@@ -1,0 +1,14 @@
+# Copy to path-enabled/pihole.conf (gitignored):
+#   cd conf && cp path-available/pihole.conf.example path-enabled/pihole.conf
+#
+# Requires pi-hole .env: FTLCONF_webserver_paths_prefix=/pihole (see ../../pi-hole/env.example).
+# Strip /pihole before forwarding. Upstream: host WEB_PORT (default 8080).
+
+location = /pihole {
+    return 301 /pihole/admin/;
+}
+
+location ^~ /pihole/ {
+    include /etc/nginx/proxy_params;
+    proxy_pass http://host.docker.internal:8080/;
+}

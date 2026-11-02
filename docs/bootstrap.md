@@ -48,7 +48,7 @@ Mount disks and set permissions **before** pointing `.env` bind mounts at them �
 ## 7. First stacks (typical order)
 
 1. **DNS (optional but common):** [pi-hole](../pi-hole/README.md) — set router DHCP DNS to `<LAN-IP>` when ready.
-2. **Reverse proxy:** [caddy](../caddy/README.md) — copy `env.example`, `Caddyfile.example`, enable path snippets:
+2. **Reverse proxy:** [caddy](../caddy/README.md) **or** [nginx](../nginx/README.md) — only one should bind host port **80** by default. Caddy example:
 
    ```bash
    cd ~/Projects/homelab-compose/caddy
@@ -56,9 +56,11 @@ Mount disks and set permissions **before** pointing `.env` bind mounts at them �
    cp conf/Caddyfile.example conf/Caddyfile
    cd conf
    cp path-available/pihole.caddy.example path-enabled/pihole.caddy
-   # add more path-enabled/*.caddy as you deploy apps
+   # add more path-enabled snippets as you deploy apps
    docker compose up -d
    ```
+
+   NGINX: see [nginx/README.md](../nginx/README.md) (`nginx.conf.example`, `path-enabled/*.conf`).
 
 3. **Other apps** — one folder at a time: `cp env.example .env`, edit, `docker compose up -d`. Enable matching Caddy **`path-enabled`** snippets when the app uses a subpath.
 

@@ -31,6 +31,7 @@ Each app lives in its own folder. Copy `env.example` to `.env`, adjust values (u
 | [glances](./glances/) | Live host / Docker resource monitor | [glances/README.md](./glances/README.md) |
 | [scrutiny](./scrutiny/) | Disk SMART health dashboard | [scrutiny/README.md](./scrutiny/README.md) |
 | [caddy](./caddy/) | Reverse proxy (sites-available / sites-enabled) | [caddy/README.md](./caddy/README.md) |
+| [nginx](./nginx/) | Reverse proxy (alternative to Caddy; same path pattern) | [nginx/README.md](./nginx/README.md) |
 
 ## Networking
 

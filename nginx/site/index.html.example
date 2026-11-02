@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Copy to index.html:  cp index.html.example index.html  (site/index.html is gitignored) -->
+<!-- Same layout as caddy/site/index.html.example — keep both in sync when adding links. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homelab</title>
+  <style>
+    :root { color-scheme: dark light; --bg: #0f1419; --fg: #e7ecf1; --muted: #8b98a5; --link: #6cb6ff; --card: #1a2332; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f4f6f8; --fg: #1a1f24; --muted: #5c6770; --link: #0969da; --card: #fff; }
+    }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
+    main { max-width: 36rem; margin: 0 auto; }
+    h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem; }
+    p.lead { color: var(--muted); margin: 0 0 1.5rem; font-size: 0.95rem; }
+    section { margin-bottom: 1.25rem; }
+    h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.5rem; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+    li a {
+      display: block; padding: 0.65rem 0.85rem; background: var(--card); border-radius: 8px;
+      color: var(--link); text-decoration: none; border: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+    }
+    li a:hover { text-decoration: underline; }
+    .desc { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Homelab</h1>
+    <p class="lead">Services on this host</p>
+
+    <section>
+      <h2>Apps</h2>
+      <ul>
+        <li><a href="/pihole/admin/" target="_blank" rel="noopener noreferrer">Pi-hole<span class="desc">DNS ad blocking</span></a></li>
+        <li><a href="/convertx/" target="_blank" rel="noopener noreferrer">ConvertX<span class="desc">File converter</span></a></li>
+        <li><a href="/miniflux/" target="_blank" rel="noopener noreferrer">Miniflux<span class="desc">RSS reader</span></a></li>
+        <li><a href="/scrutiny/web/" target="_blank" rel="noopener noreferrer">Scrutiny<span class="desc">Disk SMART health</span></a></li>
+        <li><a href="#" data-port="9925" class="port-link" target="_blank" rel="noopener noreferrer">Mealie<span class="desc">Recipes & meal plans</span></a></li>
+        <li><a href="#" data-port="2283" class="port-link" target="_blank" rel="noopener noreferrer">Immich<span class="desc">Photos & videos (heavy)</span></a></li>
+        <li><a href="#" data-port="8089" class="port-link" target="_blank" rel="noopener noreferrer">IT-Tools<span class="desc">Developer utilities</span></a></li>
+        <li><a href="#" class="smb-link" target="_blank" rel="noopener noreferrer">Samba shares<span class="desc">Opens in file manager (smb://)</span></a></li>
+        <li><a href="#" data-port="8384" class="port-link" target="_blank" rel="noopener noreferrer">Syncthing<span class="desc">Folder sync (set GUI password)</span></a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Management</h2>
+      <ul>
+        <li><a href="#" data-port="3001" class="port-link" target="_blank" rel="noopener noreferrer">Uptime Kuma<span class="desc">Monitoring</span></a></li>
+        <li><a href="#" data-port="61208" class="port-link" target="_blank" rel="noopener noreferrer">Glances<span class="desc">Host & Docker live stats</span></a></li>
+        <li><a href="#" data-port="9443" data-https="1" class="port-link" target="_blank" rel="noopener noreferrer">Portainer<span class="desc">Docker UI</span></a></li>
+        <li><a href="#" data-port="3030" class="port-link" target="_blank" rel="noopener noreferrer">Grafana<span class="desc">Metrics</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const host = location.hostname;
+    document.querySelectorAll(".port-link").forEach((a) => {
+      const port = a.dataset.port;
+      const proto = a.dataset.https ? "https:" : location.protocol;
+      a.href = `${proto}//${host}:${port}/`;
+    });
+    const smb = document.querySelector(".smb-link");
+    if (smb) smb.href = `smb://${host}/shares`;
+  </script>
+</body>
+</html>

@@ -49,6 +49,23 @@ caddy/site/*
 !caddy/site/.gitkeep
 !caddy/site/index.html.example
 
+# NGINX — live config (copy from *.example templates; do not commit)
+nginx/conf/nginx.conf
+nginx/conf/conf.d/*
+!nginx/conf/conf.d/.gitkeep
+!nginx/conf/conf.d/*.conf.example
+nginx/conf/sites-enabled/*
+!nginx/conf/sites-enabled/.gitkeep
+nginx/conf/sites-available/*
+!nginx/conf/sites-available/.gitkeep
+nginx/conf/path-enabled/*
+!nginx/conf/path-enabled/.gitkeep
+nginx/conf/path-available/*
+!nginx/conf/path-available/*.conf.example
+nginx/site/*
+!nginx/site/.gitkeep
+!nginx/site/index.html.example
+
 # Homepage — local config (copy from *.example; do not commit)
 homepage/config/services.yaml
 homepage/config/logs/

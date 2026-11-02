@@ -1,0 +1,18 @@
+# Copy to path-enabled/miniflux.conf (gitignored):
+#   cd conf && cp path-available/miniflux.conf.example path-enabled/miniflux.conf
+#
+# Requires miniflux .env: BASE_URL=http://<host>/miniflux (no trailing slash; see ../../miniflux/env.example).
+# Forward full path (no strip). Upstream: host MINIFLUX_PORT (default 8085).
+
+location = /miniflux {
+    return 301 /miniflux/;
+}
+
+location = /rss {
+    return 301 /miniflux/;
+}
+
+location ^~ /miniflux/ {
+    include /etc/nginx/proxy_params;
+    proxy_pass http://host.docker.internal:8085;
+}
