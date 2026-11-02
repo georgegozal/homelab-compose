@@ -4,7 +4,8 @@
 # Requires miniflux .env: BASE_URL=http://<host>/miniflux (no trailing slash; see ../miniflux/env.example).
 # Forward full path (do not strip_prefix). Upstream: host MINIFLUX_PORT (default 8085).
 
-redir /miniflux /miniflux/ permanent
+@minifluxRoot path /miniflux /rss
+redir @minifluxRoot /miniflux/ permanent
 handle /miniflux* {
 	reverse_proxy host.docker.internal:8085
 }
