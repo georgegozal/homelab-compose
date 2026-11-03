@@ -19,7 +19,8 @@ Follows the **official Docker Compose example**: mount **`conf/`** at **`/etc/ca
 | `./conf/sites-enabled/` | `/etc/caddy/sites-enabled/` (gitignored — symlinks to enabled vhosts) |
 | `./conf/path-available/` | Path route templates (`*.caddy.example` tracked) for **`:80`** |
 | `./conf/path-enabled/` | Enabled path snippets (gitignored; copy from `path-available/*.caddy.example`) |
-| `./site/index.html.example` | Copy to `index.html` — simple homelab link page (gitignored) |
+| `./site/index.html.example` | Copy to `index.html` — two-column category layout (gitignored) |
+| `./site/index.list.html.example` | Alternative: single column, hide unreachable until “Show all” |
 | `./site/` | `/srv` (static files; `index.html` at `/`) |
 | `./docs/homelab.jpg` | Optional screenshot for this README (not mounted into the container) |
 
@@ -34,6 +35,7 @@ cd ~/docker-apps/caddy
 cp env.example .env
 cp conf/Caddyfile.example conf/Caddyfile
 cp site/index.html.example site/index.html
+# or: cp site/index.list.html.example site/index.html
 docker compose up -d
 docker compose logs -f caddy
 ```

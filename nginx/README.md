@@ -34,7 +34,7 @@ Path snippets here are **examples** (Pi-hole, Miniflux). Copy [Caddy](../caddy/c
 | `./conf/path-enabled/` | Enabled `location` snippets (gitignored) |
 | `./conf/sites-available/` | Optional full `server { }` blocks (gitignored) |
 | `./conf/sites-enabled/` | Enabled vhosts (gitignored) |
-| `./site/index.html` | Landing page at `/` (from `index.html.example`) |
+| `./site/index.html` | Landing page at `/` (from `index.html.example` or `index.list.html.example`) |
 
 `homelab.conf` includes **`path-enabled/*.conf`** inside the default `:80` server, then serves **`site/`** for `/`.
 
@@ -46,6 +46,7 @@ cp env.example .env
 cp conf/nginx.conf.example conf/nginx.conf
 cp conf/conf.d/homelab.conf.example conf/conf.d/homelab.conf
 cp site/index.html.example site/index.html
+# or: cp site/index.list.html.example site/index.html
 docker compose up -d
 docker compose logs -f nginx
 ```

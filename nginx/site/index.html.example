@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- Copy to index.html:  cp index.html.example index.html  (site/index.html is gitignored) -->
 <!-- Same layout as caddy/site/index.html.example — keep both in sync when adding links. -->
+<!-- Two-column layout. Single-column + “show all” filter: index.list.html.example -->
 <!-- Optional: data-probe-url="/scrutiny/api/health" on a link for a lighter check than the app root. -->
 <html lang="en">
 <head>
@@ -14,17 +15,38 @@
     }
     * { box-sizing: border-box; }
     body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
-    main { max-width: 36rem; margin: 0 auto; }
+    main { max-width: 56rem; margin: 0 auto; }
     h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem; }
     p.lead { color: var(--muted); margin: 0 0 1.5rem; font-size: 0.95rem; }
-    section { margin-bottom: 1.25rem; }
-    h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.5rem; }
-    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
-    li a {
-      display: block; padding: 0.65rem 0.85rem; background: var(--card); border-radius: 8px;
-      color: var(--link); text-decoration: none; border: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+    .category-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      align-items: start;
     }
-    li a:hover { text-decoration: underline; }
+    @media (max-width: 720px) {
+      .category-row { grid-template-columns: 1fr; }
+    }
+    .category h2 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 0.5rem;
+    }
+    .category ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .category li a,
+    .category li .service-static {
+      display: block;
+      padding: 0.65rem 0.85rem;
+      background: var(--card);
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+    }
+    .category li a { color: var(--link); text-decoration: none; }
+    .category li a:hover { text-decoration: underline; }
+    .category li .service-static { color: var(--muted); cursor: default; }
     li a.service-check::before {
       content: "";
       display: inline-block;
@@ -41,6 +63,7 @@
     li a.service-check.status-checking::before { opacity: 0.45; animation: pulse 1.2s ease-in-out infinite; }
     @keyframes pulse { 50% { opacity: 0.2; } }
     .desc { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; padding-left: calc(0.5rem + 0.45rem); }
+    .service-static .desc { padding-left: 0; }
   </style>
 </head>
 <body>
@@ -48,30 +71,64 @@
     <h1>Homelab</h1>
     <p class="lead">Services on this host · dots show HTTP reachability (not Docker state)</p>
 
-    <section>
-      <h2>Apps</h2>
-      <ul>
-        <li><a href="/pihole/admin/" class="service-check" target="_blank" rel="noopener noreferrer">Pi-hole<span class="desc">DNS ad blocking</span></a></li>
-        <li><a href="/convertx/" class="service-check" target="_blank" rel="noopener noreferrer">ConvertX<span class="desc">File converter</span></a></li>
-        <li><a href="/miniflux/" class="service-check" target="_blank" rel="noopener noreferrer">Miniflux<span class="desc">RSS reader</span></a></li>
-        <li><a href="/scrutiny/web/" class="service-check" target="_blank" rel="noopener noreferrer">Scrutiny<span class="desc">Disk SMART health</span></a></li>
-        <li><a href="#" data-port="9925" class="port-link service-check" target="_blank" rel="noopener noreferrer">Mealie<span class="desc">Recipes & meal plans</span></a></li>
-        <li><a href="#" data-port="2283" class="port-link service-check" target="_blank" rel="noopener noreferrer">Immich<span class="desc">Photos & videos (heavy)</span></a></li>
-        <li><a href="#" data-port="8089" class="port-link service-check" target="_blank" rel="noopener noreferrer">IT-Tools<span class="desc">Developer utilities</span></a></li>
-        <li><a href="#" class="smb-link" target="_blank" rel="noopener noreferrer">Samba shares<span class="desc">Opens in file manager (smb://)</span></a></li>
-        <li><a href="#" data-port="8384" class="port-link service-check" target="_blank" rel="noopener noreferrer">Syncthing<span class="desc">Folder sync (set GUI password)</span></a></li>
-      </ul>
-    </section>
+    <div class="category-rows">
+      <div class="category-row">
+        <section class="category">
+          <h2>Apps &amp; tools</h2>
+          <ul>
+            <li><a href="/miniflux/" class="service-check" target="_blank" rel="noopener noreferrer">Miniflux<span class="desc">RSS reader · /rss</span></a></li>
+            <li><a href="#" data-port="9925" class="port-link service-check" target="_blank" rel="noopener noreferrer">Mealie<span class="desc">Recipes &amp; meal plans</span></a></li>
+            <li><a href="/convertx/" class="service-check" target="_blank" rel="noopener noreferrer">ConvertX<span class="desc">File converter</span></a></li>
+            <li><a href="#" data-port="8089" class="port-link service-check" target="_blank" rel="noopener noreferrer">IT-Tools<span class="desc">Developer utilities</span></a></li>
+            <li><a href="#" data-port="11001" class="port-link service-check" target="_blank" rel="noopener noreferrer">Vaultwarden<span class="desc">Password manager</span></a></li>
+          </ul>
+        </section>
+        <section class="category">
+          <h2>Management &amp; monitoring</h2>
+          <ul>
+            <li><a href="/scrutiny/web/" class="service-check" target="_blank" rel="noopener noreferrer">Scrutiny<span class="desc">Disk SMART health</span></a></li>
+            <li><a href="#" data-port="3001" class="port-link service-check" target="_blank" rel="noopener noreferrer">Uptime Kuma<span class="desc">Uptime monitoring</span></a></li>
+            <li><a href="#" data-port="61208" class="port-link service-check" target="_blank" rel="noopener noreferrer">Glances<span class="desc">Host &amp; Docker live stats</span></a></li>
+            <li><a href="#" data-port="3030" class="port-link service-check" target="_blank" rel="noopener noreferrer">Grafana<span class="desc">Metrics</span></a></li>
+            <li><a href="#" data-port="9443" data-https="1" class="port-link service-check" target="_blank" rel="noopener noreferrer">Portainer<span class="desc">Docker UI (HTTPS)</span></a></li>
+          </ul>
+        </section>
+      </div>
 
-    <section>
-      <h2>Management</h2>
-      <ul>
-        <li><a href="#" data-port="3001" class="port-link service-check" target="_blank" rel="noopener noreferrer">Uptime Kuma<span class="desc">Monitoring</span></a></li>
-        <li><a href="#" data-port="61208" class="port-link service-check" target="_blank" rel="noopener noreferrer">Glances<span class="desc">Host & Docker live stats</span></a></li>
-        <li><a href="#" data-port="9443" data-https="1" class="port-link service-check" target="_blank" rel="noopener noreferrer">Portainer<span class="desc">Docker UI</span></a></li>
-        <li><a href="#" data-port="3030" class="port-link service-check" target="_blank" rel="noopener noreferrer">Grafana<span class="desc">Metrics</span></a></li>
-      </ul>
-    </section>
+      <div class="category-row">
+        <section class="category">
+          <h2>Network &amp; DNS</h2>
+          <ul>
+            <li><a href="/pihole/admin/" class="service-check" target="_blank" rel="noopener noreferrer">Pi-hole<span class="desc">DNS ad blocking</span></a></li>
+            <li><span class="service-static">WireGuard<span class="desc">VPN · no web UI (UDP :51820)</span></span></li>
+          </ul>
+        </section>
+        <section class="category">
+          <h2>Files &amp; sync</h2>
+          <ul>
+            <li><a href="#" data-port="8384" class="port-link service-check" target="_blank" rel="noopener noreferrer">Syncthing<span class="desc">Folder sync (set GUI password)</span></a></li>
+            <li><a href="#" data-port="8091" class="port-link service-check" target="_blank" rel="noopener noreferrer">Nextcloud<span class="desc">Personal cloud · or nextcloud.lan</span></a></li>
+            <li><a href="#" class="smb-link" target="_blank" rel="noopener noreferrer">Samba shares<span class="desc">Opens in file manager (smb://)</span></a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="category-row">
+        <section class="category">
+          <h2>Media</h2>
+          <ul>
+            <li><a href="#" data-port="8096" class="port-link service-check" target="_blank" rel="noopener noreferrer">Jellyfin<span class="desc">Media server · or jellyfin.lan</span></a></li>
+            <li><a href="#" data-port="2283" class="port-link service-check" target="_blank" rel="noopener noreferrer">Immich<span class="desc">Photos &amp; videos (heavy)</span></a></li>
+          </ul>
+        </section>
+        <section class="category">
+          <h2>Optional</h2>
+          <ul>
+            <li><a href="#" data-port="3010" class="port-link service-check" target="_blank" rel="noopener noreferrer">Homepage<span class="desc">Full dashboard if you run it</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
   </main>
   <script>
     const host = location.hostname;
@@ -120,7 +177,10 @@
           credentials: "omit",
         });
         clearTimeout(timer);
-        if (sameOrigin) return res.status > 0 && res.status < 500;
+        if (sameOrigin) {
+          const s = res.status;
+          return (s >= 200 && s < 400) || s === 401 || s === 403;
+        }
         return true;
       } catch {
         clearTimeout(timer);
