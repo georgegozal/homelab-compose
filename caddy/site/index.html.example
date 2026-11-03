@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <!-- Copy to index.html:  cp index.html.example index.html  (site/index.html is gitignored) -->
+<!-- Optional: data-probe-url="/scrutiny/api/health" on a link for a lighter check than the app root. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Homelab</title>
   <style>
-    :root { color-scheme: dark light; --bg: #0f1419; --fg: #e7ecf1; --muted: #8b98a5; --link: #6cb6ff; --card: #1a2332; }
+    :root { color-scheme: dark light; --bg: #0f1419; --fg: #e7ecf1; --muted: #8b98a5; --link: #6cb6ff; --card: #1a2332; --up: #3fb950; --down: #f85149; }
     @media (prefers-color-scheme: light) {
-      :root { --bg: #f4f6f8; --fg: #1a1f24; --muted: #5c6770; --link: #0969da; --card: #fff; }
+      :root { --bg: #f4f6f8; --fg: #1a1f24; --muted: #5c6770; --link: #0969da; --card: #fff; --up: #1a7f37; --down: #cf222e; }
     }
     * { box-sizing: border-box; }
     body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
@@ -23,41 +24,58 @@
       color: var(--link); text-decoration: none; border: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
     }
     li a:hover { text-decoration: underline; }
-    .desc { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+    li a.service-check::before {
+      content: "";
+      display: inline-block;
+      width: 0.5rem;
+      height: 0.5rem;
+      margin-right: 0.45rem;
+      border-radius: 50%;
+      background: var(--muted);
+      vertical-align: 0.05em;
+      opacity: 0.45;
+    }
+    li a.service-check.status-up::before { background: var(--up); opacity: 1; }
+    li a.service-check.status-down::before { background: var(--down); opacity: 1; }
+    li a.service-check.status-checking::before { opacity: 0.45; animation: pulse 1.2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.2; } }
+    .desc { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; padding-left: calc(0.5rem + 0.45rem); }
   </style>
 </head>
 <body>
   <main>
     <h1>Homelab</h1>
-    <p class="lead">Services on this host</p>
+    <p class="lead">Services on this host · dots show HTTP reachability (not Docker state)</p>
 
     <section>
       <h2>Apps</h2>
       <ul>
-        <li><a href="/pihole/admin/" target="_blank" rel="noopener noreferrer">Pi-hole<span class="desc">DNS ad blocking</span></a></li>
-        <li><a href="/convertx/" target="_blank" rel="noopener noreferrer">ConvertX<span class="desc">File converter</span></a></li>
-        <li><a href="/miniflux/" target="_blank" rel="noopener noreferrer">Miniflux<span class="desc">RSS reader</span></a></li>
-        <li><a href="/scrutiny/web/" target="_blank" rel="noopener noreferrer">Scrutiny<span class="desc">Disk SMART health</span></a></li>
-        <li><a href="#" data-port="9925" class="port-link" target="_blank" rel="noopener noreferrer">Mealie<span class="desc">Recipes & meal plans</span></a></li>
-        <li><a href="#" data-port="2283" class="port-link" target="_blank" rel="noopener noreferrer">Immich<span class="desc">Photos & videos (heavy)</span></a></li>
-        <li><a href="#" data-port="8089" class="port-link" target="_blank" rel="noopener noreferrer">IT-Tools<span class="desc">Developer utilities</span></a></li>
+        <li><a href="/pihole/admin/" class="service-check" target="_blank" rel="noopener noreferrer">Pi-hole<span class="desc">DNS ad blocking</span></a></li>
+        <li><a href="/convertx/" class="service-check" target="_blank" rel="noopener noreferrer">ConvertX<span class="desc">File converter</span></a></li>
+        <li><a href="/miniflux/" class="service-check" target="_blank" rel="noopener noreferrer">Miniflux<span class="desc">RSS reader</span></a></li>
+        <li><a href="/scrutiny/web/" class="service-check" target="_blank" rel="noopener noreferrer">Scrutiny<span class="desc">Disk SMART health</span></a></li>
+        <li><a href="#" data-port="9925" class="port-link service-check" target="_blank" rel="noopener noreferrer">Mealie<span class="desc">Recipes & meal plans</span></a></li>
+        <li><a href="#" data-port="2283" class="port-link service-check" target="_blank" rel="noopener noreferrer">Immich<span class="desc">Photos & videos (heavy)</span></a></li>
+        <li><a href="#" data-port="8089" class="port-link service-check" target="_blank" rel="noopener noreferrer">IT-Tools<span class="desc">Developer utilities</span></a></li>
         <li><a href="#" class="smb-link" target="_blank" rel="noopener noreferrer">Samba shares<span class="desc">Opens in file manager (smb://)</span></a></li>
-        <li><a href="#" data-port="8384" class="port-link" target="_blank" rel="noopener noreferrer">Syncthing<span class="desc">Folder sync (set GUI password)</span></a></li>
+        <li><a href="#" data-port="8384" class="port-link service-check" target="_blank" rel="noopener noreferrer">Syncthing<span class="desc">Folder sync (set GUI password)</span></a></li>
       </ul>
     </section>
 
     <section>
       <h2>Management</h2>
       <ul>
-        <li><a href="#" data-port="3001" class="port-link" target="_blank" rel="noopener noreferrer">Uptime Kuma<span class="desc">Monitoring</span></a></li>
-        <li><a href="#" data-port="61208" class="port-link" target="_blank" rel="noopener noreferrer">Glances<span class="desc">Host & Docker live stats</span></a></li>
-        <li><a href="#" data-port="9443" data-https="1" class="port-link" target="_blank" rel="noopener noreferrer">Portainer<span class="desc">Docker UI</span></a></li>
-        <li><a href="#" data-port="3030" class="port-link" target="_blank" rel="noopener noreferrer">Grafana<span class="desc">Metrics</span></a></li>
+        <li><a href="#" data-port="3001" class="port-link service-check" target="_blank" rel="noopener noreferrer">Uptime Kuma<span class="desc">Monitoring</span></a></li>
+        <li><a href="#" data-port="61208" class="port-link service-check" target="_blank" rel="noopener noreferrer">Glances<span class="desc">Host & Docker live stats</span></a></li>
+        <li><a href="#" data-port="9443" data-https="1" class="port-link service-check" target="_blank" rel="noopener noreferrer">Portainer<span class="desc">Docker UI</span></a></li>
+        <li><a href="#" data-port="3030" class="port-link service-check" target="_blank" rel="noopener noreferrer">Grafana<span class="desc">Metrics</span></a></li>
       </ul>
     </section>
   </main>
   <script>
     const host = location.hostname;
+    const PROBE_TIMEOUT_MS = 5000;
+
     document.querySelectorAll(".port-link").forEach((a) => {
       const port = a.dataset.port;
       const proto = a.dataset.https ? "https:" : location.protocol;
@@ -65,6 +83,65 @@
     });
     const smb = document.querySelector(".smb-link");
     if (smb) smb.href = `smb://${host}/shares`;
+
+    function isSameOrigin(url) {
+      try {
+        return new URL(url, location.href).origin === location.origin;
+      } catch {
+        return false;
+      }
+    }
+
+    function serviceName(link) {
+      const clone = link.cloneNode(true);
+      clone.querySelectorAll(".desc").forEach((el) => el.remove());
+      return clone.textContent.trim();
+    }
+
+    function setStatus(link, state) {
+      link.classList.remove("status-checking", "status-up", "status-down");
+      link.classList.add(`status-${state}`);
+      const labels = { checking: "Checking", up: "Reachable", down: "Not reachable" };
+      link.setAttribute("aria-label", `${serviceName(link)} — ${labels[state]}`);
+    }
+
+    async function probe(url) {
+      const sameOrigin = isSameOrigin(url);
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), PROBE_TIMEOUT_MS);
+      try {
+        const res = await fetch(url, {
+          method: "GET",
+          signal: ctrl.signal,
+          cache: "no-store",
+          redirect: "follow",
+          mode: sameOrigin ? "same-origin" : "no-cors",
+          credentials: "omit",
+        });
+        clearTimeout(timer);
+        if (sameOrigin) return res.status > 0 && res.status < 500;
+        return true;
+      } catch {
+        clearTimeout(timer);
+        return false;
+      }
+    }
+
+    async function checkService(link) {
+      const url = link.dataset.probeUrl || link.href;
+      if (!url || url.startsWith("smb:") || url === "#") return;
+      setStatus(link, "checking");
+      const up = await probe(url);
+      setStatus(link, up ? "up" : "down");
+    }
+
+    function checkAll() {
+      document.querySelectorAll(".service-check").forEach((link) => {
+        checkService(link);
+      });
+    }
+
+    checkAll();
   </script>
 </body>
 </html>
