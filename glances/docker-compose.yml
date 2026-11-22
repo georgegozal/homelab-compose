@@ -19,9 +19,9 @@ services:
       - /tmp
     environment:
       # Web UI on host port 61208 (network_mode: host). Add -C /glances/conf/glances.conf when using a conf file.
-      GLANCES_OPT: ${GLANCES_OPT:--w}
-      TZ: ${TZ:-UTC}
-      PYTHONPYCACHEPREFIX: /tmp/py_caches
+      - "GLANCES_OPT=-w"
+      - TZ=${TZ:-UTC}
+      - PYTHONPYCACHEPREFIX=/tmp/py_caches
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:61208/api/4/status"]
       interval: 30s
