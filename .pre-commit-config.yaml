@@ -1,0 +1,45 @@
+# Local checks before commit. Setup: see "Pre-commit checks" in README.md.
+minimum_pre_commit_version: '4.4.0'
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [-c, .yamllint.yml]
+        types: [file]
+        files: '\.ya?ml(\.example)?$'
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks-docker  # arm64 image; avoids bootstrapping Go on the Pi
+
+  - repo: local
+    hooks:
+      - id: check-private
+        name: no live files / real home paths / real LAN IPs
+        language: unsupported_script
+        entry: scripts/hooks/check-private.sh
+        types: [file]
+      - id: check-templates
+        name: compose config + caddy validate/fmt + nginx -t
+        language: unsupported_script
+        entry: scripts/hooks/check-templates.sh
+        pass_filenames: false
+        require_serial: true
+        files: '(docker-compose[^/]*\.ya?ml(\.example)?|env\.example|\.caddy\.example|Caddyfile\.example|\.conf\.example|proxy_params)$'
+      - id: no-example-prefix
+        name: templates are <target>.example, not example-*
+        language: fail
+        entry: rename to <target>.example (e.g. pihole.caddy.example)
+        files: '(^|/)example-[^/]*$'

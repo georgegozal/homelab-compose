@@ -56,3 +56,13 @@ docker compose up -d
 ```
 
 Do not commit `.env` files or runtime data directories.
+
+## Pre-commit checks
+
+Hooks block live files (`.env`, `conf/Caddyfile`, `path-enabled/*`), real home paths and LAN IPs, and validate templates with `docker compose config`, `caddy validate`/`fmt` and `nginx -t` (Docker required). The same checks run in GitHub Actions on push to `main`. Details: [docs/research/pre-commit-checks.md](./docs/research/pre-commit-checks.md).
+
+```bash
+python3 -m venv ~/.venvs/pre-commit && ~/.venvs/pre-commit/bin/pip install pre-commit
+~/.venvs/pre-commit/bin/pre-commit install
+~/.venvs/pre-commit/bin/pre-commit run --all-files
+```

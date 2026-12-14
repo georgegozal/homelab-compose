@@ -1,0 +1,15 @@
+extends: default
+yaml-files:
+  - '*.yaml'
+  - '*.yml'
+  - '*.yml.example'
+  - '*.yaml.example'
+  - '.yamllint'
+  - '.yamllint.yml'
+rules:
+  document-start: disable      # compose files never start with ---
+  line-length: disable         # long URL comments are normal here
+  truthy:
+    check-keys: false          # GitHub workflow `on:` key
+  comments:
+    min-spaces-from-content: 1
