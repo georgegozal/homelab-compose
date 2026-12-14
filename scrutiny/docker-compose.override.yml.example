@@ -1,5 +1,6 @@
-# Copy to docker-compose.devices.yml and edit (gitignored):
-#   cp docker-compose.devices.yml.example docker-compose.devices.yml
+# Copy to docker-compose.override.yml and edit (gitignored):
+#   cp docker-compose.override.yml.example docker-compose.override.yml
+# Compose merges docker-compose.override.yml automatically on `docker compose up`.
 #
 # List every disk from: sudo smartctl --scan
 # RAID/virtual disks: see https://github.com/AnalogJ/scrutiny/blob/master/README.md#raidvirtual-drives

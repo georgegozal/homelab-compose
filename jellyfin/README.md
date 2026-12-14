@@ -72,15 +72,10 @@ Set **`JELLYFIN_PUBLISHED_SERVER_URL=http://jellyfin.lan`** in Jellyfin `.env` a
 On a host with **`/dev/dri`** (typical Intel/AMD Linux):
 
 ```bash
-cp docker-compose.devices.yml.example docker-compose.devices.yml
+cp docker-compose.devices.yml.example docker-compose.override.yml
 ```
 
-Add at the top of **`docker-compose.yml`** (after the comment header):
-
-```yaml
-include:
-  - docker-compose.devices.yml
-```
+Compose merges **`docker-compose.override.yml`** automatically (gitignored); no edit to `docker-compose.yml` needed.
 
 Enable the matching encoder in Jellyfin **Dashboard → Playback → Transcoding**, then recreate: `docker compose up -d --force-recreate`.
 

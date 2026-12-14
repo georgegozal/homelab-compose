@@ -19,6 +19,7 @@ jellyfin/config/*
 jellyfin/cache/*
 !jellyfin/cache/.gitkeep
 jellyfin/docker-compose.devices.yml
+jellyfin/docker-compose.override.yml
 nextcloud/html/*
 !nextcloud/html/.gitkeep
 nextcloud/db/*
@@ -30,7 +31,7 @@ immich/postgres/*
 glances/glances.conf
 scrutiny/config/
 scrutiny/influxdb/
-scrutiny/docker-compose.devices.yml
+scrutiny/docker-compose.override.yml
 pi-hole/etc-pihole/*
 !pi-hole/etc-pihole/.gitkeep
 

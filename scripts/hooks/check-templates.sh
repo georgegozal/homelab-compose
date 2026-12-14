@@ -13,7 +13,7 @@ fail=0
 
 # Materialise templates the way a user would (cp X.example X).
 for f in */env.example; do cp "$f" "$(dirname "$f")/.env"; done
-for f in */docker-compose.devices.yml.example; do [ -e "$f" ] && cp "$f" "${f%.example}"; done
+for f in */docker-compose.override.yml.example; do [ -e "$f" ] && cp "$f" "${f%.example}"; done
 
 echo "== docker compose config"
 for f in */docker-compose.yml; do

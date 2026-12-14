@@ -1,7 +1,7 @@
 # Omnibus: https://github.com/AnalogJ/scrutiny/blob/master/docker/example.omnibus.docker-compose.yml
 # README: https://github.com/AnalogJ/scrutiny/blob/master/README.md
-include:
-  - docker-compose.devices.yml
+# Disks: docker-compose.override.yml (gitignored, from docker-compose.override.yml.example)
+# is merged automatically. See README.md.
 
 services:
   scrutiny:
