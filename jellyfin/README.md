@@ -18,7 +18,7 @@ This stack is in the repo so you can run the **same compose** on a Pi today and 
 | File | Purpose |
 |------|---------|
 | `docker-compose.yml` | Official-style: `config`, `cache`, read-only `/media` |
-| `docker-compose.devices.yml.example` | Optional **`/dev/dri`** for hardware transcoding |
+| `docker-compose.devices.yml.example` | Optional **`/dev/dri`** for hardware transcoding — copy to `docker-compose.override.yml` (gitignored) |
 | `env.example` | Copy to `.env` — paths, port, `JELLYFIN_PUBLISHED_SERVER_URL` |
 | `config/` | Server settings, DB (gitignored) |
 | `cache/` | Transcode and image cache (gitignored) |

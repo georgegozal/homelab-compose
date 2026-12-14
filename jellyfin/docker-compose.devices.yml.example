@@ -1,6 +1,6 @@
-# Optional hardware transcoding (Intel/AMD VAAPI, etc.) — copy and include from docker-compose.yml:
-#   cp docker-compose.devices.yml.example docker-compose.devices.yml
-# Add under the top-level `include:` key in docker-compose.yml (see jellyfin/README.md).
+# Optional hardware transcoding (Intel/AMD VAAPI, etc.). Copy to the override file (gitignored):
+#   cp docker-compose.devices.yml.example docker-compose.override.yml
+# Compose merges docker-compose.override.yml automatically (see jellyfin/README.md).
 #
 # Requires drivers on the host (e.g. vainfo on Linux). Pi 4/5 VideoCore transcode is limited;
 # a desktop/server GPU is where HW accel pays off.

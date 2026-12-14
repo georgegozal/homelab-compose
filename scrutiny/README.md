@@ -22,7 +22,7 @@ Same idea as **`env.example` → `.env`**, but for disks: **`docker-compose.over
 ## Before you start
 
 1. On the host: `sudo smartctl --scan` — note device paths (`/dev/sda`, `/dev/nvme0n1`, …).
-2. Copy and edit the devices compose file (see Setup).
+2. Copy and edit `docker-compose.override.yml` with those paths (see Setup).
 3. Install **`smartmontools`** on the host if missing (`smartctl` must work on the host first).
 4. Some **USB enclosures** do not pass SMART — Scrutiny cannot fix that.
 
@@ -85,3 +85,10 @@ docker compose pull && docker compose up -d
 ```
 
 Back up **`config/`** and **`influxdb/`** if you care about history.
+
+**Upgrading from an older checkout** that used `docker-compose.devices.yml` (pulled in via `include:`): rename it once, or Scrutiny starts without your disks:
+
+```bash
+mv docker-compose.devices.yml docker-compose.override.yml
+docker compose up -d
+```
