@@ -29,6 +29,7 @@ Path snippets here are **examples** (Pi-hole, Miniflux). Copy [Caddy](../caddy/c
 | Host path | Container path |
 |-----------|----------------|
 | `./conf/nginx.conf` | `/etc/nginx/nginx.conf` (copy from `nginx.conf.example`) |
+| `./conf/proxy_params` | `/etc/nginx/proxy_params` (tracked; shared proxy headers for path snippets) |
 | `./conf/conf.d/homelab.conf` | `/etc/nginx/conf.d/homelab.conf` (from `homelab.conf.example`) |
 | `./conf/path-available/` | Templates (`*.conf.example` tracked) |
 | `./conf/path-enabled/` | Enabled `location` snippets (gitignored) |
